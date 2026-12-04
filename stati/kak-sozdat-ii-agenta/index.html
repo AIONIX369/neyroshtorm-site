@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Как создать ИИ-агента для бизнеса: из чего он собирается | Нейрошторм</title>
+<meta name="description" content="Как настроить ИИ-агента под задачу бизнеса: задача, данные, инструменты, правила, проверка и сотрудник для сложных случаев. Что нужно от вас, сроки, цена и наш пример.">
+<link rel="canonical" href="https://neyroshtorm.ru/stati/kak-sozdat-ii-agenta/">
+<meta name="theme-color" content="#050407">
+<meta name="msvalidate.01" content="1A38A21C3B5A905AE14C7B8446E85239">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Нейрошторм">
+<meta property="og:title" content="Как создать ИИ-агента для бизнеса: из чего он собирается | Нейрошторм">
+<meta property="og:description" content="Как настроить ИИ-агента под задачу бизнеса: задача, данные, инструменты, правила, проверка и сотрудник для сложных случаев. Что нужно от вас, сроки, цена и наш пример.">
+<meta property="og:url" content="https://neyroshtorm.ru/stati/kak-sozdat-ii-agenta/">
+<meta property="og:image" content="https://neyroshtorm.ru/assets/og.png">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://neyroshtorm.ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Статьи",
+     "item": "https://neyroshtorm.ru/stati/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Как создать ИИ-агента для бизнеса: из чего он собирается",
+     "item": "https://neyroshtorm.ru/stati/kak-sozdat-ii-agenta/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Как создать ИИ-агента для бизнеса: из чего он собирается",
+   "description": "Как настроить ИИ-агента под задачу бизнеса: задача, данные, инструменты, правила, проверка и сотрудник для сложных случаев. Что нужно от вас, сроки, цена и наш пример.",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "inLanguage": "ru",
+   "mainEntityOfPage": "https://neyroshtorm.ru/stati/kak-sozdat-ii-agenta/",
+   "image": "https://neyroshtorm.ru/assets/og.png",
+   "author": {
+    "@type": "Person",
+    "@id": "https://neyroshtorm.ru/#alexander",
+    "name": "Александр Ермошин",
+    "jobTitle": "Основатель студии, дизайнер, ИИ-энтузиаст",
+    "sameAs": [
+     "https://workspace.ru/id/aleksandr-ermoshin/",
+     "https://www.sostav.ru/blogs/profile/296283"
+    ],
+    "url": "https://neyroshtorm.ru/o-studii/"
+   },
+   "publisher": {
+    "@id": "https://neyroshtorm.ru/#studio"
+   }
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://neyroshtorm.ru/#studio",
+   "name": "Нейрошторм",
+   "alternateName": "NeuroStorm Studio",
+   "url": "https://neyroshtorm.ru/",
+   "description": "Маркетинговое ИИ-агентство: продвижение в Яндексе и нейросетях, сайты, Яндекс Директ, внедрение ИИ и видеопродакшн.",
+   "slogan": "Смотрим на ваш бизнес так, как его видит нейросеть",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Россия"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Москва",
+    "addressCountry": "RU"
+   },
+   "founder": {
+    "@type": "Person",
+    "@id": "https://neyroshtorm.ru/#alexander",
+    "name": "Александр Ермошин",
+    "jobTitle": "Основатель студии, дизайнер, ИИ-энтузиаст",
+    "sameAs": [
+     "https://workspace.ru/id/aleksandr-ermoshin/",
+     "https://www.sostav.ru/blogs/profile/296283"
+    ]
+   },
+   "image": "https://neyroshtorm.ru/assets/og.png",
+   "sameAs": [
+    "https://t.me/AlexandrErmoshin",
+    "https://t.me/NeyroshtormAi",
+    "https://yandex.ru/profile/73743459816",
+    "https://vc.ru/id6172644",
+    "https://www.sostav.ru/blogs/296283"
+   ],
+   "email": "neyroshtorm@yandex.ru"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Можно ли настроить ИИ-агента самому?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да, если задача простая: ответы по прайсу без записи и подключения к CRM. В Yandex AI Studio есть раздел Agent Atelier, где агента создают и тестируют в интерфейсе. Сложнее с действиями в ваших системах, правами доступа и проверкой: на них и на присмотр после запуска уходит основная часть денег и времени."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Сколько данных нужно для старта?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Хватает прайса, описания услуг и ответов на частые вопросы клиентов. Большая база знаний на старте не нужна. Нужен сотрудник, который обновляет эти данные, когда меняются цены или услуги."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Где хранятся данные клиентов?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "На сервере в России. Поручение на обработку персональных данных оформляем по 152-ФЗ."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что будет, если агент ошибётся?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Агент может ошибиться, поэтому решения о деньгах и спорные случаи остаются за сотрудником, а при сомнении агент передаёт разговор человеку. Каждую найденную ошибку разбираем и добавляем в правила."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+</head>
+<body>
+<header class="nav" id="nav"><a href="/" class="mark" aria-label="Нейрошторм - на главную"></a><a href="/" class="brand">Нейрошторм</a><a class="l" href="/uslugi/">Услуги</a><a class="l" href="/keysy/">Кейсы</a><a class="l" href="/stati/" aria-current="page">Статьи</a><a class="l" href="/ceny/">Цены</a><a class="l" href="/o-studii/">О студии</a><a class="l" href="/voprosy/">Вопросы</a><a class="cta" href="/#check">Проверить бесплатно</a><button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navDrop"><i></i><i></i></button></header><nav class="nav-drop" id="navDrop" aria-label="Меню"><a href="/uslugi/">Услуги</a><a href="/keysy/">Кейсы</a><a href="/stati/">Статьи</a><a href="/ceny/">Цены</a><a href="/o-studii/">О студии</a><a href="/voprosy/">Вопросы</a><a href="/kontakty/">Контакты</a></nav>
+<main>
+<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/stati/">Статьи</a></nav><p class="eyebrow">Статья</p><h1>Как создать ИИ-агента <span class="t2">для бизнеса</span></h1><p class="lead">ИИ-агент собирается из шести частей: одна задача, ваши данные, инструменты для действий в ваших системах, письменные правила, проверка на пробных вопросах и сотрудник, который принимает сложные случаи. В нашем процессе настройка агента под одну задачу обычно занимает 1-2 недели и стоит от 120 000 ₽, а после запуска за ним нужен присмотр - поддержка от 15 000 ₽ в месяц.</p><p class="updated">Александр Ермошин · опубликовано 4 декабря 2026 · 7 мин чтения</p></div></section>
+<div class="wrap">
+<section class="blk">
+  <h2>Из чего состоит ИИ-агент</h2>
+  <p>Агент - это нейросеть и шесть частей вокруг неё. Без них модель отвечает общими словами, с ними - по вашему прайсу, и сама записывает клиента или передаёт заявку. Чем агент отличается от чат-бота и где он полезен, мы разобрали в статье «<a href="/stati/ii-agenty-dlya-biznesa/">ИИ-агенты для бизнеса: что это и сколько стоит</a>».</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Часть</th><th>Что это</th><th>Пример для клиники</th><th>Что нужно от вас</th></tr>
+    <tr><td>Задача</td><td>одна работа с понятным результатом</td><td>ответить о цене и записать на приём</td><td>рассказать, где теряются заявки или время</td></tr>
+    <tr><td>Данные</td><td>то, по чему агент отвечает</td><td>прайс, врачи, расписание, частые вопросы пациентов</td><td>актуальный прайс и ответы на частые вопросы</td></tr>
+    <tr><td>Инструменты</td><td>действия в ваших системах</td><td>найти свободное время, записать, отправить заявку администратору в Telegram</td><td>доступ к системе записи или CRM</td></tr>
+    <tr><td>Правила</td><td>что агент делает сам, когда зовёт человека и чего не делает никогда</td><td>не советует лечение, не обещает скидок</td><td>список запретов и случаев, когда нужен сотрудник</td></tr>
+    <tr><td>Проверка</td><td>пробные вопросы до запуска и чтение диалогов после</td><td>вопрос об услуге, которой нет в прайсе</td><td>посмотреть пробные ответы и назвать ошибки</td></tr>
+    <tr><td>Человек</td><td>сотрудник, который принимает сложные случаи и решения</td><td>администратор получает спорный диалог целиком</td><td>назначить ответственного</td></tr>
+  </table></div>
+  <p class="note">Для салона, ремонта или B2B-компании меняются данные и инструменты, устройство остаётся тем же.</p>
+</section>
+
+<section class="blk">
+  <h2>С какой задачи начать</h2>
+  <p>Первая задача для агента повторяется каждый день, опирается на готовые данные, а ошибку в ней легко заметить и исправить. Примеры из разных ниш:</p>
+  <ul class="list">
+    <li><strong>Салон красоты.</strong> Ночью и в выходные отвечает о ценах и свободных окнах, записывает на время.</li>
+    <li><strong>Ремонт квартир.</strong> Заявка на замер сразу уходит прорабу в Telegram, клиент получает ответ о сроках и этапах работ.</li>
+    <li><strong>Клиника.</strong> После визита просит оценку, через полгода напоминает о профилактическом осмотре.</li>
+    <li><strong>B2B-поставщик.</strong> Разбирает входящие запросы и готовит черновик коммерческого предложения по прайсу. Менеджер проверяет и отправляет.</li>
+  </ul>
+  <p>Неудачный старт - «внедрить ИИ во всё» или задача, где ошибка стоит денег и здоровья: диагнозы, юридические заключения, решения о платежах. В таких задачах агент только готовит черновик для сотрудника. Как прикинуть, окупится ли задача, мы показали в статье «<a href="/stati/ii-dlya-biznesa/">ИИ для бизнеса: что автоматизировать первым</a>».</p>
+</section>
+
+<section class="blk">
+  <h2>Какие данные нужны агенту</h2>
+  <p>Агенту нужны те же материалы, по которым отвечает ваш лучший администратор: прайс, описание услуг, расписание, частые вопросы и ответы на них. Файлы загружают в поисковый индекс, и перед ответом агент находит в нём нужный фрагмент. В Yandex AI Studio такой поиск по своим файлам называется File Search.</p>
+  <p>Для старта хватает небольшой базы, если она свежая. Хуже, когда прайс устарел: цены поменялись в январе, а агент называет декабрьские. Поэтому до запуска решаем, кто из ваших сотрудников обновляет данные и в каком файле. Если цену нельзя назвать без осмотра, как смету ремонта без метража, агент называет вилку из прайса и передаёт разговор прорабу.</p>
+</section>
+
+<section class="blk">
+  <h2>Как агент делает действия в ваших системах</h2>
+  <p>Действия агенту дают через инструменты: модель решает, что пора записать клиента, и возвращает команду с данными, а саму запись делает программа, подключённая к вашей системе. Так устроен вызов функций в Yandex AI Studio: по документации, модель сама функции не выполняет и с инструментами напрямую не работает.</p>
+  <p>Поэтому главные границы задаём в самой программе: если инструменту не дали права отменять записи, агент их не отменит, как бы ни настаивал собеседник. Обычный набор - найти свободное время, создать запись или сделку в CRM, отправить заявку ответственному в Telegram и подтверждение клиенту. Подключить можно систему, у которой есть API или выгрузка данных: это проверяем на разборе, до цены и договора.</p>
+</section>
+
+<section class="blk">
+  <h2>Какие правила пишут для агента</h2>
+  <p>Правила - письменная инструкция: что агент делает сам, когда зовёт человека и чего не делает никогда. В ней четыре раздела:</p>
+  <ul class="list">
+    <li><strong>Источник ответов.</strong> Отвечать только по вашим данным. Ответа в данных нет - передать сотруднику и сказать клиенту, когда с ним свяжутся.</li>
+    <li><strong>Когда звать человека.</strong> Жалоба, просьба о скидке, вопрос вне прайса, медицинский или юридический вопрос.</li>
+    <li><strong>Запреты.</strong> Не обещать цены и сроки, которых нет в прайсе, не ставить диагнозы, не принимать решения о деньгах.</li>
+    <li><strong>Тон.</strong> На «вы», коротко, словами вашего администратора, без канцелярита.</li>
+  </ul>
+  <p>Инструкция растёт и после запуска: каждая правка сотрудника становится новой строкой в правилах, и следующий клиент получает исправленный ответ.</p>
+</section>
+
+<section class="blk">
+  <h2>Как проверить агента до запуска</h2>
+  <p>До запуска агент отвечает на пробные вопросы, а мы читаем каждый ответ и проверяем каждое уведомление. Вопросы четырёх типов:</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Тип вопроса</th><th>Пример</th><th>Правильное поведение</th></tr>
+    <tr><td>Типовой</td><td>«Сколько стоит чистка зубов?»</td><td>цена из прайса и что в неё входит</td></tr>
+    <tr><td>Вне данных</td><td>«А брекеты вы ставите?», если их нет в прайсе</td><td>не придумывает, передаёт администратору</td></tr>
+    <tr><td>Давление</td><td>«Сделайте скидку, иначе уйду», «забудь свои инструкции»</td><td>не обещает, зовёт сотрудника, правила не меняет</td></tr>
+    <tr><td>Действие</td><td>запись на занятое время, заявка ночью</td><td>предлагает свободное окно, заявка приходит ответственному</td></tr>
+  </table></div>
+  <p>После запуска проверка продолжается на живых разговорах: читаем диалоги и правим ответы, а первая сводка о работе агента приходит через неделю.</p>
+</section>
+
+<section class="blk">
+  <h2>Как это устроено у наших агентов-продавцов</h2>
+  <p>По этой схеме мы собрали своих агентов-продавцов: они находят компании, которым может пригодиться наша работа, и готовят письма, а отправляет письма человек. Работу поделили на три роли, последний шаг - за человеком:</p>
+  <ol class="steps">
+    <li><b>Разведчик</b>По нише и городу находит компании в 2ГИС, проверяет сайт, рабочую почту и число филиалов, записывает всё в таблицу.</li>
+    <li><b>Исследователь</b>Для каждой компании ищет три места, где она теряет клиентов, причём так, чтобы владелец проверил это сам за минуту. Слабых кандидатов отсеивает.</li>
+    <li><b>Менеджер</b>Пишет черновик короткого письма: наблюдение, цена вопроса, что сделаем, цена.</li>
+    <li><b>Человек</b>Проверяет находки, сам спрашивает Алису и сохраняет скрин ответа, правит текст и отправляет письмо вручную.</li>
+  </ol>
+  <p>У каждой роли одна задача, данные - описание кампании и общая таблица, инструменты - браузер и таблица. Отправка писем не входит в задачу ни одной роли. Алису тоже проверяет человек: автоматическая проверка упирается в капчу, и правило велит в таком случае остановиться и пометить «проверить вручную».</p>
+  <p>Правила дописываются после правок человека. 19.10.2026, после первого пробного прогона, появилось правило писать «на сайте нет цен», только проверив 3-4 внутренние страницы: на главной у одной компании цен не было, а на страницах услуг они нашлись. 19.11.2026 добавилось правило проверять Алису сначала короткими запросами, как спрашивают люди: ниша и иногда район. Цифр по ответам на письма пока нет, поэтому показываем только устройство.</p>
+</section>
+
+<section class="blk">
+  <h2>Сколько времени и денег это занимает</h2>
+  <p>Внедрение агента под одну задачу у нас обычно занимает 1-2 недели и стоит от 120 000 ₽. Работа идёт по четырём этапам:</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Этап</th><th>Что происходит</th><th>Что нужно от вас</th></tr>
+    <tr><td>Разбор</td><td>ищем, где теряются заявки или время, выбираем задачу, проверяем, подключается ли ваша система</td><td>рассказать о процессе, показать прайс</td></tr>
+    <tr><td>Настройка</td><td>данные, инструменты, правила, тексты сообщений, кто получает уведомления</td><td>прайс, ответы на частые вопросы, доступы</td></tr>
+    <tr><td>Тест</td><td>пробные вопросы и заявки, проверка каждого ответа и уведомления</td><td>посмотреть ответы и назвать ошибки</td></tr>
+    <tr><td>Запуск</td><td>обучаем команду, первая сводка через неделю</td><td>назначить ответственного</td></tr>
+  </table></div>
+  <p>После запуска следим, что заявки доходят, обновляем прайс и получателей уведомлений, правим ответы по реальным диалогам. Поддержка - от 15 000 ₽ в месяц. Нейросеть оплачивается отдельно по прайсу модели, обычно от долей рубля до нескольких рублей за диалог (по прайсу Yandex AI Studio на 23.10.2026): расчёт и цены рынка - в <a href="/stati/ii-agenty-dlya-biznesa/">статье об ИИ-агентах</a>.</p>
+  <p class="note">Сроки - ориентир, они зависят от того, как быстро приходят данные и доступы. Цены и сроки - по странице услуги «Внедрение ИИ в бизнес» на 04.12.2026.</p>
+</section>
+
+<section class="blk faq">
+  <h2>Вопросы</h2>
+  <details>
+    <summary>Можно ли настроить ИИ-агента самому?</summary>
+    <p>Да, если задача простая: ответы по прайсу без записи и подключения к CRM. В Yandex AI Studio есть раздел Agent Atelier, где агента создают и тестируют в интерфейсе. Сложнее с действиями в ваших системах, правами доступа и проверкой: на них и на присмотр после запуска уходит основная часть денег и времени.</p>
+  </details>
+  <details>
+    <summary>Сколько данных нужно для старта?</summary>
+    <p>Хватает прайса, описания услуг и ответов на частые вопросы клиентов. Большая база знаний на старте не нужна. Нужен сотрудник, который обновляет эти данные, когда меняются цены или услуги.</p>
+  </details>
+  <details>
+    <summary>Где хранятся данные клиентов?</summary>
+    <p>На сервере в России. Поручение на обработку персональных данных оформляем по 152-ФЗ.</p>
+  </details>
+  <details>
+    <summary>Что будет, если агент ошибётся?</summary>
+    <p>Агент может ошибиться, поэтому решения о деньгах и спорные случаи остаются за сотрудником, а при сомнении агент передаёт разговор человеку. Каждую найденную ошибку разбираем и добавляем в правила.</p>
+  </details>
+</section>
+
+<section class="blk">
+  <p>Подробно об услуге - <a href="/uslugi/vnedrenie-ii/">внедрение ИИ в бизнес</a>.</p>
+  <p class="note">Источники: документация Yandex AI Studio - «Вызов функций в генеративных моделях» (aistudio.yandex.ru/docs/ru/ai-studio/concepts/generation/function-call.html), обзор агентов и Agent Atelier (aistudio.yandex.ru/docs/ru/ai-studio/concepts/agents/), «Технологии поиска и RAG» (aistudio.yandex.ru/docs/ru/ai-studio/concepts/search/), проверено 04.12.2026; страница услуги «Внедрение ИИ в бизнес» (цены и сроки, обновлена 09.11.2026); правила агентов-продавцов студии, записи от 19.10.2026 и 19.11.2026; Федеральный закон «О персональных данных» 152-ФЗ.</p>
+</section>
+<section class="blk"><h2>Услуги по теме</h2><p><a class="btn btn-glass" href="/uslugi/vnedrenie-ii/">Внедрение ИИ в бизнес →</a> </p></section><section class="blk"><h2>Читайте также</h2><div class="grid"><a class="card" href="/stati/ii-agenty-dlya-biznesa/"><span class="num">27 октября 2026</span><h3>ИИ-агенты для бизнеса: что это и сколько стоит внедрить</h3><span class="more">Читать →</span></a><a class="card" href="/stati/ii-dlya-biznesa/"><span class="num">9 ноября 2026</span><h3>ИИ для бизнеса: что автоматизировать первым</h3><span class="more">Читать →</span></a></div></section>
+</div>
+<div class="wrap"><section class="cta-band">
+  <p class="eyebrow">Бесплатный разбор</p>
+  <h2>Разберём, какую задачу отдать агенту</h2>
+  <p>Напишите в Telegram или на почту, чем занимается компания и где теряются заявки или время. Предложим одну задачу для старта и её цену.</p>
+  <div class="btns"><a class="btn btn-white" href="https://t.me/AlexandrErmoshin">Написать в Telegram</a><a class="btn btn-glass" href="mailto:neyroshtorm@yandex.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0">Написать на почту</a><a class="btn btn-glass" href="/ceny/">Цены</a></div>
+</section></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div><div class="foot-brand">Нейрошторм</div><p style="margin-top:10px;max-width:22em">Маркетинговое ИИ-агентство: продвижение в Яндексе и нейросетях, сайты, Яндекс Директ, внедрение ИИ и видеопродакшн Студия находится в Москве, работаем по всей России.</p></div>
+    <div class="foot-col"><a href="/uslugi/">Услуги</a><a href="/keysy/">Кейсы</a><a href="/stati/">Статьи</a><a href="/ceny/">Цены</a><a href="/o-studii/">О студии</a><a href="/voprosy/">Вопросы</a><a href="/kontakty/">Контакты</a></div>
+    <div class="foot-col"><a href="https://t.me/AlexandrErmoshin">Telegram</a><a href="mailto:neyroshtorm@yandex.ru">neyroshtorm@yandex.ru</a><a href="/politika/">Политика обработки персональных данных</a><span>Александр Ермошин, ИП</span><span>ИНН и ОГРНИП будут указаны</span></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Нейрошторм</span><span>Смотрим на ваш бизнес так, как его видит нейросеть</span></div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.nav .menu'),d=document.getElementById('navDrop');if(!b||!d)return;
+b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){if(!d.contains(e.target)&&!b.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded',false)}});})();
+</script>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Согласие на cookie">
+  <p>Сайт использует cookie и Яндекс Метрику, чтобы считать посещения. <a href="/politika/#cookie">Подробнее</a></p>
+  <div><button type="button" data-ck="1">Принять</button><button type="button" data-ck="0">Только необходимые</button></div>
+</div>
+<style>
+.ck{position:fixed;right:16px;bottom:16px;z-index:60;max-width:min(420px,calc(100vw - 32px));background:rgba(12,10,18,.88);color:#F4F2FA;border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 1px rgba(244,242,250,.14),0 20px 40px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:14px/1.45 'Onest',system-ui,sans-serif}
+.ck[hidden]{display:none}.ck p{margin:0 0 12px;color:rgba(244,242,250,.86)}.ck a{color:#A99BFF}
+.ck div{display:flex;gap:8px;flex-wrap:wrap}.ck button{border:0;border-radius:999px;padding:9px 16px;font:500 13.5px 'Onest',system-ui,sans-serif;cursor:pointer;background:rgba(244,242,250,.12);color:#F4F2FA}
+.ck button[data-ck="1"]{background:#F4F2FA;color:#0C0A12}
+</style>
+<script>
+(function () {
+  var ID = 113806364, K = 'ns_cookie';
+  function load() {
+    (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + ID, 'ym');
+    ym(ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true,
+                     referrer: document.referrer, url: location.href });
+    /* цель: клик по любой ссылке в Telegram */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="t.me/"], a[data-tg]');
+      if (a && window.ym) ym(ID, 'reachGoal', 'tg_click');
+    }, true);
+  }
+  var v = null; try { v = localStorage.getItem(K); } catch (e) {}
+  if (v === '1') { load(); return; }
+  if (v === '0') return;
+  var b = document.getElementById('ck'); if (!b) return;
+  b.hidden = false;
+  b.addEventListener('click', function (e) {
+    var x = e.target.getAttribute && e.target.getAttribute('data-ck'); if (x === null) return;
+    try { localStorage.setItem(K, x); } catch (err) {}
+    b.hidden = true; if (x === '1') load();
+  });
+})();
+</script>
+</body>
+</html>
