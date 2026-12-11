@@ -311,6 +311,14 @@ html:not(.motion) .cframe { position: relative; margin: 0; width: auto; transfor
 .about p.big .t2 { color: var(--muted); }
 
 /* Вопросы */
+.news { padding: 10vh 0 4vh; }
+.news-list { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad-x); display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.news-item { display: flex; flex-direction: column; gap: 10px; border-radius: var(--radius-card); padding: 26px 28px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .5s var(--ease); }
+.news-item:hover { box-shadow: inset 0 0 0 1px var(--accent-soft); }
+.news-item .d { font-size: 13px; color: var(--muted); }
+.news-item h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.news-item p { color: var(--fog); font-size: 15px; }
+@media (max-width: 760px) { .news-list { grid-template-columns: 1fr; } }
 .faq { padding: 12vh 0 18vh; }
 .faq-list { max-width: 1000px; margin: 0 auto; padding: 0 var(--pad-x); }
 .faq details { border-top: 1px solid var(--line); }
@@ -555,6 +563,16 @@ html:not(.motion) .cframe { position: relative; margin: 0; width: auto; transfor
         <div class="btns" data-reveal><a class="btn btn-white" href="/o-studii/">О студии</a><a class="btn btn-glass" href="https://t.me/NeyroshtormAi">Блог в Telegram</a></div>
       </div>
     </div>
+  </section>
+
+  <!-- 10b. Свежие статьи (собирает build.py) -->
+  <section class="news sec" id="stati">
+    <div class="sec-head">
+      <p class="eyebrow">Статьи</p>
+      <h2 class="h2" data-split><span>Разбираем на цифрах.</span> <span class="t2">Свежие статьи</span></h2>
+      <a class="sec-more" href="/stati/">Все статьи →</a>
+    </div>
+    <div class="news-list"><a class="news-item" href="/stati/prodvizhenie-stomatologii/"><span class="d">11 декабря 2026</span><h3>Продвижение стоматологии в 2027 году</h3><p>Как продвигать стоматологию в 2027 году: откуда нейросеть Яндекса берёт клиники для ответа, что важно на Картах, какие страницы нужны сайту и что требует Директ от медицинской рекламы. Наша проверка 09.12.2026.</p></a><a class="news-item" href="/stati/reklama-v-max-cherez-direkt/"><span class="d">9 декабря 2026</span><h3>Реклама в MAX через Яндекс Директ: как работает и кому подходит</h3><p>Три формата рекламы в каналах MAX через Яндекс Директ: объявления в MAX, нативный пост с автоподбором и с выбором каналов. Как платить, как запустить, кому подходит и как измерить результат. По справке Директа на 09.12.2026.</p></a><a class="news-item" href="/stati/seo-prodvizhenie-sayta/"><span class="d">4 декабря 2026</span><h3>SEO-продвижение сайта: что входит и когда ждать результата</h3><p>Что входит в SEO-продвижение сайта в Яндексе: ядро запросов, индекс и техника, страницы под запросы, коммерческие факторы, регион и Карты, упоминания. Когда ждать результата - по справке Вебмастера и нашему процессу.</p></a><a class="news-item" href="/stati/kak-sozdat-ii-agenta/"><span class="d">4 декабря 2026</span><h3>Как создать ИИ-агента для бизнеса: из чего он собирается</h3><p>Как настроить ИИ-агента под задачу бизнеса: задача, данные, инструменты, правила, проверка и сотрудник для сложных случаев. Что нужно от вас, сроки, цена и наш пример.</p></a></div>
   </section>
 
   <!-- 11. Вопросы -->
