@@ -4,7 +4,7 @@
   const cv = document.getElementById('dom-svyaz'); if (!cv || !window.kvartal) return;
   const sek = cv.parentNode, den = sek.classList.contains('den'), mob = () => innerWidth < 760, st = (sek.querySelector('[data-status]') || {}).textContent || '';
   let imya = '';   /* это дом студии: её имя стоит только на время рисования, в сообщение клиента оно не попадает */
-  const kogda = /ответим (.+)$/.exec(st), podpis = den ? 'Мы на связи' : 'Ответим ' + (kogda ? kogda[1] : 'в рабочий день');
+  const kogda = /ответим (.+)$/.exec(st), podpis = den ? 'Мы на связи' : 'Ответим ' + (kogda ? kogda[1] : 'завтра');
 
   const B = '#F4F2FA', N = '#0C0A12', TU = '#C9C4D6', V = '#5B3DF5';
   const Z1 = new Path2D('M0,56 V40 A40,40 0 0 1 40,0 H120 V56 H84.576 C70.081,50.201 63.066,39.378 60,20 C56.934,39.378 49.919,50.201 35.424,56 Z'), Z2 = new Path2D('M120,64 V80 A40,40 0 0 1 80,120 H0 V64 H35.424 C49.919,69.799 56.934,80.622 60,100 C63.066,80.622 70.081,69.799 84.576,64 Z');

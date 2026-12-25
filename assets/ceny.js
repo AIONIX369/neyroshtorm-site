@@ -8,7 +8,7 @@
   const itog = document.querySelector('.itog'), raz = itog.querySelector('[data-raz]'), mes = itog.querySelector('[data-mes]');
 
   /* Что во что уже входит: вместе такие строки не складываем */
-  const VHODIT = { logo: [['stil', 'уже внутри'], ['brend', 'уже внутри']], stil: [['brend', 'уже внутри']], karty: [['vid', 'уже внутри']], vedK: [['sopr', 'уже внутри']] };
+  const VHODIT = { logo: [['stil', 'уже входит'], ['brend', 'уже входит']], stil: [['brend', 'уже входит']], karty: [['vid', 'уже входит']], vedK: [['sopr', 'уже входит']] };
   const VMESTO = { logo: ['stil', 'brend'], stil: ['logo', 'brend'], brend: ['logo', 'stil'], karty: ['vid'], vid: ['karty'], sopr: ['vedK'], vedK: ['sopr'], sayt: ['prem'], ekran: ['prem'], prem: ['sayt', 'ekran'] };
 
   /* Имя должно быть видно при любом наборе. Оно на стене - ярлык нужен, только пока нет ни метки, ни дирижабля; ничего не выбрано - ярлык рисуем сами */

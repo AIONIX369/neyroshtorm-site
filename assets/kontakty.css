@@ -25,7 +25,7 @@
 .s-osi span { position: absolute; left: calc(var(--a) / 24 * 100%); transform: translateX(-50%); }
 .s-osi span:first-child { transform: translateX(4px); } .s-osi span:last-child { transform: translateX(calc(-100% - 8px)); }
 .s-sh { display: none; position: absolute; top: 0; bottom: 44px; left: var(--nazv); right: 0; pointer-events: none; }
-.sutki.idet .s-sh { display: block; } .sutki.vyhodnoy .s-sh { display: none; }   /* в выходной отметки «сейчас» нет: шкала описывает будний день */
+.sutki.idet .s-sh { display: block; }
 .s-sh b { position: absolute; top: 0; bottom: 0; left: calc(var(--sh) * 1%); width: 4px; margin-left: -2px; background: var(--raw-bloom); }
 @media (prefers-reduced-motion: no-preference) { .sutki.idet .s-sh b { animation: vremya 1.4s .2s var(--ease) both; } @keyframes vremya { from { left: 0; } } }
 
@@ -51,5 +51,5 @@
   .s-osi { padding: 10px 14px 12px; } .s-osi span:last-child { display: none; }
   /* названия строк стоят над окнами, поэтому отметка «сейчас» своя в каждой полосе и слов не касается */
   .sutki.idet .s-sh { display: none; }
-  .sutki.idet:not(.vyhodnoy) .s-ryad > div::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--sh) * 1%); width: 3px; margin-left: -1.5px; background: var(--raw-bloom); }
+  .sutki.idet .s-ryad > div::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--sh) * 1%); width: 3px; margin-left: -1.5px; background: var(--raw-bloom); }
 }
