@@ -2,7 +2,7 @@
   Первый экран Нейрошторма: «Рождение знака в шторме» (21.10.2026).
   Шторм частиц → световой штрих ныряет в центр → знак из стекла разворачивается из глаза шторма →
   луч из звезды, частицы ложатся в орбиту. Курсор наклоняет знак и закручивает частицы.
-  Прототип и варианты: studio/hero-lab/shtorm-v2.html. Бриф: docs/neyroshtorm-hero-brief-2026-10-21.md
+  Прототип и варианты: studio/hero-lab/shtorm-v2.html. Бриф: docs/studiya/neyroshtorm-hero-brief-2026-10-21.md
 
   createHeroScene({ panel, section, mobile, motion, fine }) → { start, tick, compile } или null без WebGL.
   Холст кладётся внутрь панели первого экрана и поворачивается вместе с ней при уходе.
