@@ -75,8 +75,8 @@ html:not(.kv-js) #k3 { display: none; }
 .g4 .vse a { display: inline-block; padding: 8px 0; text-decoration-thickness: 2px; } .g4 .vse a:hover { color: var(--la); }
 
 /* 5. Студия и статьи */
-.g6 blockquote { font-weight: 600; font-size: clamp(25px, 2.7vw, 50px); line-height: 1.12; letter-spacing: -.035em; text-wrap: pretty; }
-.g6 .set > div > blockquote + p { margin-top: clamp(20px, 2vw, 32px); font-size: var(--k-lid); line-height: 1.42; }
+.g6 .g-kr { font-weight: 600; font-size: clamp(25px, 2.7vw, 50px); line-height: 1.12; letter-spacing: -.035em; text-wrap: pretty; }
+.g6 .set > div > .g-kr + p { margin-top: clamp(20px, 2vw, 32px); font-size: var(--k-lid); line-height: 1.42; }
 .g6 .set > div > .g-ss { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 18px; font-weight: 600; color: var(--t); }
 .g-ss a { padding: 9px 0; } .g-ss a:hover { color: var(--akc); }
 

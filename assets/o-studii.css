@@ -26,10 +26,11 @@
 .set > .o-foto { grid-column: 1 / 7; margin-left: calc(var(--pole) * -1); }
 .o-foto img { width: 100%; }
 .set > .o-tx { grid-column: 7 / -1; align-self: center; padding-bottom: clamp(48px, 6vw, 110px); }
-.o-tx blockquote p { font: var(--ves) clamp(26px, 2.9vw, 48px)/1.12 var(--font-display); letter-spacing: -.03em; margin: clamp(20px, 2vw, 32px) 0 clamp(28px, 3vw, 52px); text-indent: -.45em; text-wrap: balance; }
 .o-tx h3 { margin-bottom: 8px; }
 .o-tx > p { color: var(--t2); max-width: 600px; }
 .o-tx > p + p { margin-top: 1em; }
+.o-tx > .o-kr { font: var(--ves) clamp(26px, 2.9vw, 48px)/1.12 var(--font-display); letter-spacing: -.03em; margin: clamp(20px, 2vw, 32px) 0 clamp(28px, 3vw, 52px); max-width: none; color: inherit; text-wrap: balance; }
+.o-tx > .o-kr + p { margin-top: 0; }
 .o-ss { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .o-ss a { color: var(--t); font-weight: 500; }
 
@@ -53,7 +54,6 @@
   .set > .o-foto { order: 2; margin: 0 calc(var(--pole) * -1); }
   .o-foto img { max-width: 620px; margin: 0 auto; }
   .set > .o-tx { padding-bottom: 12px; }
-  .o-tx blockquote p { text-indent: 0; }
   .nedel > li { grid-template-columns: 1fr; }
   .o-ss a { min-height: 32px; }
 }
