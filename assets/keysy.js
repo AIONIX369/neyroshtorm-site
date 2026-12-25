@@ -20,7 +20,7 @@
         c.fillStyle = '#fff'; c.save(); c.translate(38, 16); c.scale(.84, .84); BLOK.forEach(function (b) { c.fill(b); }); c.restore();
         if (st) tx(c, 'Нейрошторм', 11, 150, 25, '#fff');   /* слева имя закрыл бы сосед */
         c.fillStyle = '#0C0A12'; c.fillRect(12, h - 48, 152, 42); c.fillStyle = '#BDB2FF'; for (var n = 0; n < 4; n++) c.fillRect(20 + n * 36, h - 40, 28, 28); c.fillStyle = '#5B3DF5'; for (n = 0; n < 4; n++) { c.save(); c.translate(25 + n * 36, h - 35); c.scale(.15, .15); BLOK.forEach(function (b) { c.fill(b); }); c.restore(); } zh(c, 12, h - 48, 152, 42, o); } },
-      { id: 'stroyradar', i: -1, j: 0, h: 158, cv: ['#3D74C6', '#1D4F97', '#163F7C', '#2B60AE'], p: 'наш проект', fas: function (c, st, h, o, t) {
+      { id: 'stroyradar', i: -1, j: 0, h: 158, cv: ['#3D74C6', '#1D4F97', '#163F7C', '#2B60AE'], p: 'редизайн', fas: function (c, st, h, o, t) {
         c.strokeStyle = 'rgba(190,214,250,.2)'; c.lineWidth = .8; c.beginPath(); for (var a = 11; a < B; a += 11) { c.moveTo(a, 0); c.lineTo(a, h); } for (a = 11; a < h; a += 11) { c.moveTo(0, a); c.lineTo(B, a); } c.stroke();
         var gor = Math.floor(t / 1.7) % 5; c.lineWidth = 1.6; c.strokeStyle = '#BCD4F7';
         for (var e = 0; e < 2; e++) for (var n = 0; n < 6; n++) { var y = 11 + e * 24, x = 14 + n * 26, id = (n * 5 + e * 7 + st * 3) % 15; if (id === gor * 3 || id === 4) { c.fillStyle = id === 4 ? '#FFD76A' : '#FF8A4C'; c.fillRect(x, y, 17, 16); } c.strokeRect(x, y, 17, 16); }
