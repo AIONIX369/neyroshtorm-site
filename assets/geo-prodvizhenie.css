@@ -1,0 +1,104 @@
+/* Только /uslugi/geo-prodvizhenie/. Общие компоненты - site.css, облик - kvartal.css */
+
+/* Сцены: ночной квартал, линии от домов-источников к одному ответу */
+.kg-c dt a { color: inherit; }
+.kg-c dt a:hover { color: var(--raw-white); }
+.ks.noch, .ks.noch .ks-k { background: var(--f); }
+.ks.noch .ks-s a { color: inherit; }
+.ks.noch .ks-e { background: var(--f); }
+.tri-u { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 0 clamp(24px, 3vw, 52px); }
+.ks-e.tri-u p { border-top: 2px solid var(--raw-violet-600); color: var(--t2); margin-top: 0; }
+
+.tabl.tri td:first-child { width: 30%; }
+.tabl.tri td:nth-child(2) { width: 36%; }
+.tabl.rynok tr.my .im { color: var(--akc); }
+.tabl.rynok tr.my td:not(.im) { color: var(--t); }
+
+.okno-otveta { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 86px); align-items: center; margin-top: clamp(32px, 4vw, 64px); }
+.okno-otveta img { width: 100%; }
+.okno-otveta p { color: var(--t2); }
+.okno-otveta p + p { margin-top: 1em; }
+.okno-otveta .dolya-a { border-top: 1px solid var(--lin); border-bottom: 1px solid var(--lin); padding: 22px 0; margin: 28px 0; }
+.dolya-a b { display: block; font: var(--ves) clamp(56px, 6.4vw, 104px)/.9 var(--font-display); letter-spacing: -.055em; color: var(--akc); margin-bottom: 14px; }
+
+/* Источники: улица домов. Дом - сайт, окно - один ответ из 15, число стоит на крыше */
+.grafik { margin-top: clamp(36px, 4vw, 64px); }
+.grafik h3 { max-width: 26em; }
+.grafik > .mel { margin: 10px 0 clamp(20px, 2.6vw, 44px); }
+.gr-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(20px, 2.6vw, 44px); }
+.gr { display: flex; flex-direction: column-reverse; }
+.gr-z { color: var(--t); font-weight: 600; font-size: 1.12em; padding-top: 14px; border-top: 10px solid #3A3548; }
+.gr ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 clamp(8px, .9vw, 16px); }
+.gr li { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.gr b { order: 1; font: var(--ves) clamp(40px, 4.6vw, 84px)/.76 var(--font-display); letter-spacing: -.055em; padding-left: 10px; }
+.gr-n { order: 2; display: flex; align-items: center; min-height: 86px; margin-top: 0; padding: 8px 10px; background: #F4F2FA; color: #0C0A12; font-size: clamp(13px, 1.04vw, 18px); font-weight: 600; line-height: 1.14; letter-spacing: -.02em; overflow-wrap: anywhere; hyphens: manual; }
+.gr-k { order: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, .7vw, 12px); padding: clamp(10px, 1.1vw, 20px); background: #211D2C; transform: scaleY(-1); }
+.gr-k i { aspect-ratio: 1.12; background: #343045; }
+.gr-k .z { background: #6E55FF; transition: background-color .3s; transition-delay: calc(var(--i) * 45ms); }
+.zhdet .gr-k .z { background: #343045; transition: none; }
+
+.tabl.nuli .ts { font-size: clamp(32px, 4.4vw, 74px); line-height: 1; letter-spacing: -.05em; }
+.tabl.nuli td { padding-top: 24px; padding-bottom: 24px; }
+.tabl.nuli td.im { width: 48%; }
+
+/* Пять вопросов: вписал своё, вопросы перестроились */
+.polya { display: grid; grid-template-columns: 1.1fr .7fr 1.4fr 1fr 1.1fr; gap: var(--shch); margin-top: clamp(28px, 3vw, 48px); }
+.polya[hidden] { display: none; }
+.polya label { background: #4A2CE0; padding: 14px 18px 12px; display: grid; gap: 4px; align-content: space-between; min-width: 0; }
+.polya label:focus-within { background: #0C0A12; }
+.polya span { font-size: var(--k-mel); line-height: 1.3; color: #E4DEFF; }
+.polya input { width: 100%; min-height: 44px; border: 0; background: none; color: #fff; font: 600 clamp(18px, 1.32vw, 21px)/1.2 var(--font); letter-spacing: -.015em; outline: none; }
+.polya input::placeholder { color: #E4DEFF; font-weight: 400; opacity: 1; }
+.pyat { counter-reset: v; margin-top: clamp(20px, 2.4vw, 40px); border-bottom: 1px solid var(--lin); }
+.pyat > li { counter-increment: v; display: grid; grid-template-columns: calc((100% + var(--prom)) / 12) minmax(0, 1fr) auto; align-items: baseline; border-top: 1px solid var(--lin); padding: clamp(14px, 1.5vw, 24px) 0; }
+.pyat > li::before { content: counter(v); font-weight: 600; }
+.pyat p { font: var(--ves) clamp(22px, 2.7vw, 44px)/1.16 var(--font-display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.pyat i { font-style: normal; color: #E4DEFF; }
+.pyat i.est { color: #fff; box-shadow: 0 .09em 0 #D9D2FF; }
+.pyat button { min-height: 44px; margin-left: 24px; padding: 0 4px; border: 0; background: none; color: #fff; font: 500 16px var(--font); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer; white-space: nowrap; }
+.pyat button:hover { text-decoration-color: transparent; }
+
+.shest b { display: block; color: var(--t); font-size: 1.24em; letter-spacing: -.02em; margin-bottom: 4px; }
+/* Пункт из проверки: цифра и замечание */
+.punkt { display: grid; grid-template-columns: 7fr 5fr; gap: 24px var(--prom); align-items: end; margin-top: clamp(28px, 3.4vw, 56px); padding: clamp(24px, 3vw, 48px) 0; border-top: 1px solid var(--lin); border-bottom: 1px solid var(--lin); }
+.pu-n { font: var(--ves) clamp(76px, 13vw, 220px)/.86 var(--font-display); letter-spacing: -.06em; margin-left: -.03em; white-space: nowrap; color: var(--t); }
+.punkt h3 { margin-bottom: 12px; }
+.punkt div > p { color: var(--t2); }
+.punkt div > .mel { margin-top: 12px; color: var(--t3); }
+
+@media (max-width: 1200px) {
+  .polya { grid-template-columns: repeat(6, 1fr); }
+  .polya label { grid-column: span 2; }
+  .polya label:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (max-width: 960px) {
+  .polya { grid-template-columns: 1fr 1fr; }
+  .polya label, .polya label:nth-child(n + 4) { grid-column: auto; }
+  .polya label:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 880px) {
+  .tabl.nuli .ts { font-size: 32px; }
+  .tabl.nuli td { padding: 0; }
+  .tabl.nuli td.im { font-size: 18px; font-weight: 500; }
+}
+@media (max-width: 760px) {
+  .okno-otveta, .gr-2, .tri-u { grid-template-columns: 1fr; }
+  .ks-e.tri-u p + p { margin-top: 20px; }
+  .gr ul { grid-template-columns: 1fr 1fr; grid-template-rows: none; row-gap: 0; }   /* вывеска стоит на своём доме, между домами промежуток */
+  .gr li { margin-bottom: 26px; }
+  .gr { flex-direction: column; }
+  .gr-z { border-top: 0; padding: 0 0 22px; }
+  .gr b { font-size: 56px; }
+  .gr-n { min-height: 58px; font-size: 15px; }
+  .gr-k { grid-template-columns: repeat(5, 1fr); }
+  .ks.noch .ks-k { border-bottom-color: #3A3548; }
+  .polya { grid-template-columns: 1fr; }
+  .polya label, .polya label:nth-child(n + 3) { grid-column: 1 / -1; }
+  .punkt { grid-template-columns: 1fr; }
+  .polya label { padding: 10px 18px 4px; }
+  .pyat > li { grid-template-columns: 1.6em minmax(0, 1fr); }
+  .pyat button { grid-column: 2; justify-self: start; margin: 2px 0 -8px; }
+}
+@media (max-width: 1100px) and (min-width: 760px) { .kg .kg-p { width: min(100%, 440px, 46vw - var(--pole)); } }   /* рядом вывеска «Карты» */
+@media (max-width: 759px) { .kg.temno h1 { font-size: min(9.8vw, 50px); } }
+@media (max-width: 359px) { .gr-n { font-size: 13px; padding: 8px 6px; } }   /* «Комсомольская» целиком */

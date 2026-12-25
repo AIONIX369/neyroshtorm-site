@@ -1,0 +1,125 @@
+/* Страница /uslugi/reklamnye-kampanii/ в облике «Квартал». Общие компоненты - site.css, kvartal.css */
+:root { --m1: #5B3DF5; --m2: #472BD3; --mt: #F4F2FA; --ma: #D7FF5A; }          /* цвета рекламы: их меняет палитра первого экрана */
+
+/* Первый экран: длинный h1, поэтому кегль чуть меньше */
+.rk-kg h1 { font-size: clamp(38px, 4.2vw, 76px); max-width: 10.4em; }
+.rk-kg .otvet { font-size: clamp(18px, 1.35vw, 22px); max-width: 31em; }
+/* город кончается над полосой цен: вывески внизу не режутся */
+@media (min-width: 760px) { .rk-kg > canvas { height: calc(100% - 117px); } }
+.rk-c > div { align-content: start; }
+.rk-c dt { font-weight: 600; font-size: 1.06em; }
+/* название и цена в одну строку в каждой из трёх колонок */
+@media (min-width: 1101px) { .rk-c > div { column-gap: 10px; } .rk-c > div:last-child { padding-right: clamp(18px, 2vw, 36px); } .rk-c dt { font-size: clamp(15.5px, 1.24vw, 1.06em); letter-spacing: -.015em; } }
+.kg.temno .rk-c dt { color: #fff; }
+.rk-c .mel { flex-basis: 100%; font: 400 var(--k-mel)/1.4 var(--font); letter-spacing: 0; color: #E4DEFF; white-space: normal; }
+
+/* Указатель: слева случай, справа доска со стрелкой. Лиловые ведут к кампании, тёмные - к соседям */
+.set > .rk-ukaz { position: relative; margin-top: clamp(28px, 3vw, 52px); }
+.rk-ukaz::before { content: ""; position: absolute; left: calc(50% + 40px); top: -22px; bottom: -26px; width: 14px; background: #A7A0B7; }
+.rk-ukaz > li { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 5px 0; }
+.rk-ukaz > li > span { padding-right: 60px; font-weight: 500; font-size: 1.06em; max-width: 34em; }
+.rk-ukaz a, .rk-ukaz .stoy { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: clamp(62px, 5vw, 86px); padding: 10px 54px 10px clamp(18px, 1.8vw, 30px); background: var(--raw-night-900); color: #fff; text-decoration: none; clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 50%, calc(100% - 32px) 100%, 0 100%); transition: background-color .3s, color .3s; }
+.rk-ukaz .nash { background: var(--raw-violet-600); }
+.rk-ukaz .stoy { background: var(--raw-fog); color: var(--raw-night-900); clip-path: none; padding-right: clamp(18px, 1.8vw, 30px); }
+.rk-ukaz b { font-size: clamp(19px, 1.6vw, 27px); line-height: 1.15; letter-spacing: -.03em; }
+.rk-ukaz em { font-style: normal; font-weight: 600; font-size: clamp(18px, 1.35vw, 23px); letter-spacing: -.02em; white-space: nowrap; }
+.rk-ukaz li:nth-child(2) a { margin-right: 7%; } .rk-ukaz li:nth-child(3) a { margin-right: 16%; } .rk-ukaz li:nth-child(5) a { margin-right: 4%; } .rk-ukaz li:nth-child(6) a { margin-right: 22%; } .rk-ukaz li:nth-child(4) a { margin-right: 11%; } .rk-ukaz li:nth-child(7) .stoy { margin-right: 28%; }
+@media (hover: hover) { .rk-ukaz a:hover { background: var(--la); color: var(--raw-night-950); } }
+.rk-ukaz a:focus-visible { outline: 3px solid var(--la); outline-offset: -7px; }
+
+/* Концепция по частям */
+@media (min-width: 760px) { .rk-ks .ks-s > :not(:first-child) { min-height: 46svh; } .rk-ks .ks-s > :last-child { min-height: calc(100svh - var(--shap)); } }   /* последний шаг стоит на экране целиком */
+.rk-ks h2 { font-size: clamp(38px, 4.5vw, 84px); }
+
+/* Макет: одна мысль в любом формате. Название и цвет берёт у посетителя */
+.mk { position: relative; display: block; overflow: hidden; container-type: size; background: var(--m1); color: var(--mt); font-family: var(--font-display); font-weight: 600; letter-spacing: -.045em; }
+.mk > b { position: absolute; left: 6cqmin; top: 5cqmin; right: 6cqmin; font-size: calc(13cqmin * var(--mk, 1)); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
+.mk > em { position: absolute; left: 6cqmin; bottom: 7cqmin; font-style: normal; font-size: 31cqmin; line-height: .95; width: min-content; }
+.mk > svg { position: absolute; right: 7cqmin; top: 50%; width: 58cqmin; height: 58cqmin; margin-top: -29cqmin; fill: var(--ma); }
+.mk > small { position: absolute; right: 6px; bottom: 5px; font: 500 13px/1 var(--font); letter-spacing: 0; }
+.mk.vert > svg { right: 50%; top: 43%; width: 62cqmin; height: 62cqmin; margin: -31cqmin -31cqmin 0 0; } .mk.vert > em { font-size: 28cqmin; }
+.mk.fban > em { width: auto; font-size: 38cqmin; bottom: 12cqmin; } .mk.fban > b { font-size: calc(24cqmin * var(--mk, 1)); top: 10cqmin; left: 8cqmin; } .mk.fban > em { left: 8cqmin; }
+.mk.fban > svg { width: 76cqmin; height: 76cqmin; margin-top: -38cqmin; }
+
+/* Пять вопросов к идее: у каждого своя картинка */
+.set > .rk-pyat { display: grid; grid-template-columns: repeat(12, 1fr); margin: clamp(28px, 3vw, 52px) calc(var(--pole) * -1) clamp(28px, 3vw, 48px); }
+.rk-pyat > li { display: flex; flex-direction: column; grid-column: span 5; min-width: 0; }
+.rk-pyat > li:nth-child(2), .rk-pyat > li:nth-child(3) { grid-column: span 7; }
+.rk-pyat > li:nth-child(5) { grid-column: 1 / -1; flex-direction: row; }
+.rk-ris { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 36px); height: clamp(210px, 19vw, 360px); padding: 0 clamp(16px, 2.4vw, 44px); background: #C9C4D6; overflow: hidden; }
+.rk-pyat > li:nth-child(2) .rk-ris { background: #A99BFF; } .rk-pyat > li:nth-child(3) .rk-ris { background: #2A2438; } .rk-pyat > li:nth-child(4) .rk-ris { background: #F3A6D8; }
+.rk-pyat > li:nth-child(5) .rk-ris { background: #FBFAFD; flex: 0 0 calc(100% * 7 / 12); }
+.rk-pyat p { padding: 20px clamp(18px, 2vw, 36px) 34px; color: var(--t2); max-width: 36em; }
+.rk-pyat > li:nth-child(1) p, .rk-pyat > li:nth-child(3) p { padding-left: var(--pole); }
+.rk-pyat > li:nth-child(5) p { align-self: center; }
+.rk-pyat b { color: var(--t); }
+.rk-pyat .mk b { color: inherit; }
+.rk-otv { display: block; margin-top: 8px; color: var(--t); }          /* ответ для примера с рисунка */
+/* щит на двух ногах */
+.mk.shch { flex: none; width: clamp(180px, 22vw, 400px); aspect-ratio: 2.1; overflow: visible; }
+.rk-ris > .shch::before, .rk-ris > .shch::after { content: ""; position: absolute; top: 100%; width: 3cqw; min-width: 6px; height: 40vw; background: var(--m2); left: 16%; }
+.rk-ris > .shch::after { left: auto; right: 16%; }
+.rk-rech { position: relative; background: #fff; color: var(--raw-night-900); padding: 14px 18px; font-weight: 600; font-size: clamp(18px, 1.7vw, 30px); line-height: 1.1; letter-spacing: -.03em; transform: translateY(-30%); }
+.rk-rech::after { content: ""; position: absolute; left: 24px; top: calc(100% - 1px); border: 11px solid transparent; border-top: 15px solid #fff; border-bottom: 0; }
+.rk-ryad { gap: 0; padding: 0; align-items: flex-end; }
+.rk-ryad > * { flex: 1 1 0 !important; width: auto !important; min-width: 0; height: 58%; aspect-ratio: auto !important; }
+.rk-ryad > .shch { height: 58%; } .rk-ryad > .shch::before, .rk-ryad > .shch::after { display: none; }
+.rk-ryad > i { display: grid; place-items: center; font: 600 clamp(15px, 1.7vw, 30px)/1 var(--font-display); letter-spacing: -.03em; background: #3A3548; color: #C9C4D6; }
+.rk-ryad > i:nth-child(2) { background: #2E293C; } .rk-ryad > i:last-child { background: #35304A; }
+.rk-ryad > .mk > b { font-size: calc(11cqmin * var(--mk, 1)); } .rk-ryad > .mk > em { font-size: 23cqmin; } .rk-ryad > .mk > svg { width: 44cqmin; height: 44cqmin; margin-top: -26cqmin; }
+.rk-mal { align-items: flex-end; }
+.rk-mal > .shch { align-self: center; width: clamp(130px, 17vw, 310px); }
+.rk-tel { flex: none; display: grid; align-content: start; gap: 8px; width: clamp(104px, 9.4vw, 168px); height: 88%; padding: 16px 9px 0; background: #fff; border: 7px solid var(--raw-night-900); border-bottom: 0; }
+.rk-tel u { display: block; height: 9px; background: #D3CEDF; } .rk-tel u:nth-child(2) { width: 64%; } .rk-tel u:last-child { width: 80%; }
+.rk-tel .fban { width: 100%; aspect-ratio: 2.6; }
+
+/* Этапы: в нижней половине ещё и то, что остаётся у клиента */
+.rk-etapy .ot-r { margin-top: 20px; }
+
+/* Десять макетов в масштабе */
+.desyat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .82fr); gap: clamp(20px, 3vw, 48px); align-items: end; margin-top: clamp(32px, 4vw, 64px); }
+.d-v { display: grid; grid-template-columns: 16fr 9fr; gap: 10px; }
+.d-v .mk { --m1: #fff; --mt: var(--raw-night-900); --ma: #5B3DF5; min-width: 0; }
+.d-v .f169 { aspect-ratio: 16 / 9; align-self: end; grid-column: 1; grid-row: 2; }
+.d-v .f916 { aspect-ratio: 9 / 16; grid-column: 2; grid-row: 1 / 3; }
+.d-v .f11 { aspect-ratio: 1; grid-column: 1; grid-row: 1; width: 52%; align-self: end; }
+.d-v .f11 > small, .d-v .f916 > small { right: auto; left: 6px; top: auto; }
+.d-v .mk > em { bottom: calc(7cqmin + 14px); }
+.d-v .f11 > em { font-size: 23cqmin; } .d-v .f11 > svg { width: 34cqmin; height: 34cqmin; right: 5cqmin; margin-top: -44cqmin; } .d-v .f11 > b { right: 40cqmin; font-size: calc(11cqmin * var(--mk, 1)); }
+.d-v .f169 > small { right: auto; left: 6px; }
+.d-v.v2 .mk { --m1: var(--raw-night-900); --mt: #fff; --ma: #A99BFF; }
+.d-v.v3 .mk { --m1: var(--raw-violet-300); }
+.d-v.v4 { display: block; }
+.d-v .fban { aspect-ratio: 970 / 250; }
+.d-v .fban > em { bottom: 12cqmin; } .d-v .fban > small { right: auto; left: 48%; bottom: 14cqmin; }
+
+@media (max-width: 960px) {
+  .rk-etapy .ot-r { margin-top: 0; }
+  .rk-etapy > li > :last-child .ot-r::before { content: "\A"; white-space: pre; }
+}
+@media (max-width: 1100px) and (min-width: 760px) {
+  .rk-c > div { display: block; } .rk-c dd:not(.mel) { margin: 2px 0 6px; }
+  .rk-ukaz > li { grid-template-columns: 5fr 7fr; } .rk-ukaz > li > span { padding-right: 28px; } .rk-ukaz::before { left: calc(41.6% + 40px); }
+  .rk-kg .otvet { font-size: 17px; }
+  .desyat { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .rk-kg h1 { font-size: min(9.6vw, 46px); }
+  .rk-ukaz::before { left: 24px; top: 0; bottom: 0; }
+  .rk-ukaz > li { display: block; padding: 0 0 26px; }
+  .rk-ukaz > li > span { position: relative; display: block; padding: 6px 0 10px; background: var(--raw-paper); }
+  .rk-ukaz a, .rk-ukaz .stoy { margin-right: 0 !important; padding: 12px 46px 12px 16px; }
+  .set > .rk-pyat { display: block; }
+  .rk-pyat > li:nth-child(5) { flex-direction: column; }
+  .rk-pyat > li:nth-child(5) .rk-ris { flex: none; } .rk-pyat > li:nth-child(5) p { align-self: auto; }
+  .rk-ris { height: 210px; }
+  .rk-pyat p, .rk-pyat > li:nth-child(n) p { padding: 16px var(--pole) 30px; }
+  .rk-ryad > i { font-size: 14px; }
+  .desyat { grid-template-columns: 1fr; gap: 28px; }
+  .d-v { gap: 6px; }
+  .spis > .svern-kn { margin-bottom: 24px; }          /* кнопка «Подробности» внутри списка: в закрытом виде она его и заканчивает */
+  .svern .spis:has(> .svern-kn) { border-bottom: 0; }
+  .svern .spis > .svern-kn { margin-bottom: 0; }
+}
+@media (max-width: 880px) { .tabl.rk-cena td.pr::before, .tabl.rk-cena td.sr::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rk-ukaz a { transition: none; } }

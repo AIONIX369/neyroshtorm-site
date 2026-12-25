@@ -1,0 +1,119 @@
+/* Только /uslugi/prodvizhenie-sayta/. Общие компоненты - site.css, облик - kvartal.css */
+
+/* Первый экран: строка поиска, от неё начинается дорога */
+.poisk { position: relative; }
+.kg-p.poisk input { height: 66px; padding-right: 60px; border: 4px solid var(--raw-violet-600); font-size: 21px; }
+.poisk > svg { position: absolute; right: 18px; bottom: 20px; width: 26px; color: var(--raw-violet-600); pointer-events: none; }
+.kg-c dt a { color: inherit; }
+.kg-c dt a:hover { color: var(--raw-white); }
+
+/* От чего зависит срок: прямая дорога и дорога с поворотами */
+.dve { --d: 30px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto var(--d) auto var(--d); position: relative; margin-top: clamp(28px, 3vw, 48px); }
+.dve > li { display: grid; grid-template-rows: subgrid; grid-row: 1 / 6; }
+.dve b { font: var(--ves) clamp(20px, 1.7vw, 30px)/1.12 var(--font-display); letter-spacing: -.03em; padding-right: var(--prom); }
+.dve p { padding: 18px var(--prom) 14px 0; color: var(--t2); line-height: 1.38; }
+.dve p i { display: none; font-style: normal; font-weight: 600; color: var(--t); }
+.dve .b { grid-row: 2; } .dve .d { grid-row: 4; padding-top: 26px; }
+.dve > li:first-child p i { display: block; margin-bottom: 4px; }
+.dve > li:first-child .b i { color: var(--akc); }
+.dve > li::before { content: ""; grid-row: 3; background: linear-gradient(var(--raw-violet-600) 0 0) 0 50% / 100% 12px no-repeat; }
+.dve > li:last-child::before { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); background: linear-gradient(var(--raw-violet-600) 0 0) 0 50% / calc(100% - 26px) 12px no-repeat, linear-gradient(var(--raw-violet-600) 0 0) 100% 0 / 26px 100% no-repeat; }
+.dve > li::after { content: ""; grid-row: 5; margin-right: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='30'%3E%3Cpath d='M0 26H10V4H36V26H52' fill='none' stroke='%238C8798' stroke-width='7'/%3E%3C/svg%3E") 0 0 / 52px 30px repeat-x; }
+
+/* Три отметки по времени */
+.kogda { display: grid; grid-template-columns: 3fr 4fr 5fr; gap: 0; }
+.set > * + .kogda { margin-top: 0; }
+.kogda > li { border-top: 14px solid var(--raw-night-900); padding: 20px var(--prom) 0 0; }
+.kogda > li:first-child { border-color: var(--raw-violet-600); }
+.kogda > li:last-child { border-image: repeating-linear-gradient(90deg, var(--raw-night-900) 0 22px, transparent 22px 32px) 14; }
+.kogda b { display: block; font: var(--ves) clamp(28px, 2.9vw, 48px)/1.06 var(--font-display); letter-spacing: -.04em; margin-bottom: 12px; }
+.kogda p { color: var(--t2); max-width: 420px; }
+
+/* 60 запросов - 60 окон одного дома, число стоит на крыше */
+.polosa60 { margin-top: clamp(28px, 3vw, 52px); }
+.p60-n { display: flex; align-items: flex-end; gap: clamp(16px, 2.4vw, 40px); color: var(--t); padding-left: clamp(16px, 3vw, 48px); }
+.p60-n b { font: var(--ves) clamp(72px, 14vw, 230px)/.73 var(--font-display); letter-spacing: -.06em; margin-left: -.04em; white-space: nowrap; }
+.p60-n span { font-size: var(--k-lid); line-height: 1.3; max-width: 13em; padding-bottom: 20px; }
+.p60-r { display: grid; grid-template-columns: repeat(15, 1fr); gap: clamp(8px, 1.1vw, 18px); padding: clamp(18px, 3vw, 48px); background: #211D2C; border-top: 14px solid #3A3548; }
+.p60-r i { aspect-ratio: 1.3; transition: background-color .3s; transition-delay: calc(var(--i) * 22ms); background: #343045; }
+.p60-r .m { background: #F4F2FA; }
+.p60-r .n { background: #6E55FF; }
+.zhdet .p60-r i { background: #343045; transition: none; }
+.p60-p { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 var(--prom); margin-top: 22px; }
+.p60-p p { display: flex; gap: 14px; align-items: baseline; }
+.p60-p p::before { content: ""; flex: none; width: 24px; height: 18px; align-self: center; background: #6E55FF; }
+.p60-p p:nth-child(1)::before { background: #F4F2FA; }
+.p60-p p:nth-child(3)::before { background: #343045; }
+.p60-p b { font: var(--ves) clamp(28px, 2.8vw, 46px)/1 var(--font-display); letter-spacing: -.04em; }
+.p60-p span { color: var(--t2); }
+.polosa60 figcaption { margin-top: 20px; font-size: var(--k-mel); color: var(--t3); }
+.tabl .chis { color: var(--t); font: var(--ves) clamp(30px, 3.6vw, 60px)/1 var(--font-display); letter-spacing: -.04em; }
+.tabl.tri td:first-child { width: 27%; }
+.tabl.tri td:nth-child(2) { width: 36%; }
+
+/* Состав запуска: дороги к дому, сцена лиловая */
+.ks.lil, .ks.lil .ks-k { background: var(--f); }
+.ks.lil .ks-s a { color: inherit; }
+
+/* Указатели: за какие запросы берёмся. Стрелка ведёт дальше, доска без стрелки - дороги нет */
+.ukaz { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--prom); margin-top: clamp(28px, 3vw, 52px); border-bottom: 12px solid var(--raw-night-900); }
+.ukaz > li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.ukaz h3 { display: flex; align-items: center; min-height: clamp(96px, 8.6vw, 150px); padding: 12px 44px 12px clamp(14px, 1.5vw, 26px); background: var(--raw-violet-600); color: #fff; font-size: clamp(20px, 1.9vw, 34px); line-height: 1.06; letter-spacing: -.035em; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%); }
+.ukaz .net-d h3 { background: #BDB6CD; color: var(--raw-night-900); clip-path: none; padding-right: 16px; }
+.ukaz > li > div { margin-left: clamp(14px, 1.5vw, 26px); border-left: 12px solid var(--raw-night-900); padding: 26px 8px 44px clamp(14px, 1.3vw, 22px); }
+.ukaz b { font: var(--ves) clamp(22px, 1.9vw, 34px)/1 var(--font-display); letter-spacing: -.035em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ukaz p { margin-top: 12px; color: var(--t2); line-height: 1.38; }
+.ukaz .r { color: var(--t); font-weight: 600; }
+.ukaz li:not(.net-d) .r { color: var(--akc); }
+
+/* Строка поиска с оператором */
+.set > .stroka { max-width: none; display: flex; justify-content: space-between; align-items: center; margin-top: clamp(28px, 3vw, 48px); padding: clamp(14px, 1.7vw, 28px) clamp(18px, 2.4vw, 40px); background: #F4F2FA; color: #0C0A12; font: 500 clamp(22px, 4vw, 66px)/1.2 var(--font); letter-spacing: -.035em; }
+.stroka svg { width: clamp(24px, 3.4vw, 54px); flex: none; }
+
+.set > .net-krupno { grid-column: 5 / -1; font: var(--ves) clamp(110px, 17vw, 280px)/.78 var(--font-display); letter-spacing: -.06em; color: var(--akc); margin: 0 0 clamp(28px, 3vw, 48px) -.05em; max-width: none; }
+
+/* Строка выдачи, которую узнают */
+.uznayut { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 86px); align-items: center; margin-top: clamp(36px, 4vw, 64px); }
+.uznayut img { width: 100%; }
+.uznayut h3 { margin-bottom: 16px; }
+.uznayut p { color: var(--t2); }
+
+@media (max-width: 1100px) and (min-width: 760px) { .kg .kg-p.poisk, .kg .kg-m { width: calc(42vw - var(--pole)); } .kg-p.poisk input { font-size: 18px; padding-right: 50px; } .ks.lil .ks-s > * { width: 41vw; } }   /* справа виден первый указатель */
+@media (max-width: 1100px) and (min-width: 761px) { .ukaz { grid-template-columns: 1fr 1fr; } .dve b { font-size: 19px; } .dve p { font-size: 16px; } }
+@media (max-width: 960px) { .set > .net-krupno { grid-column: 1 / -1; } }
+@media (max-width: 880px) { .tabl .chis { font-size: 34px; } }
+@media (max-width: 760px) {
+  .dve { display: block; }
+  .dve > li { display: block; padding: 20px 0; border-top: 1px solid var(--lin); }
+  .dve > li:last-child { border-bottom: 1px solid var(--lin); }
+  .dve > li::before, .dve > li::after { display: none; }
+  .dve b { font-size: 22px; }
+  .dve p, .dve .d { position: relative; padding: 12px 0 0 44px; }
+  .dve p i, .dve > li:first-child p i { display: inline; margin: 0 .4em 0 0; }
+  .dve .b i { color: var(--akc); }
+  .dve p::before { content: ""; position: absolute; left: 0; top: 19px; width: 30px; height: 8px; background: var(--raw-violet-600); }
+  .dve .d::before { top: 15px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='18'%3E%3Cpath d='M0 15H6V3H15V15H24V3H30' fill='none' stroke='%238C8798' stroke-width='5'/%3E%3C/svg%3E") no-repeat; }
+  .kogda { grid-template-columns: 1fr; gap: 24px; }
+  .kogda > li { border-top-width: 10px; padding-top: 14px; }
+  .p60-n { display: block; padding-left: 0; }
+  .p60-n span { display: block; padding: 0; margin: 0 0 26px; max-width: 17em; }
+  .p60-n { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+  .p60-n b { font-size: 23vw; margin-left: 10px; }
+  .p60-r { grid-template-columns: repeat(10, 1fr); gap: 6px; padding: 16px; border-top-width: 10px; }
+  .p60-r i { aspect-ratio: 1; }
+  .p60-p { grid-template-columns: 1fr; gap: 12px; }
+  .ukaz { grid-template-columns: 1fr; border-bottom: 0; gap: 0; }
+  .ukaz > li { display: block; }
+  .ukaz h3 { min-height: 76px; font-size: 24px; }
+  .ukaz > li > div { padding: 18px 0 30px 18px; }
+  .uznayut { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) {
+  /* пояснение стоит над строкой, от строки вниз идёт дорога */
+  .poisk { order: 3 !important; margin-top: 10px !important; position: relative; }
+  .kg-p.poisk label { flex: 1 0 100%; }
+  .kg .poisk ~ .kg-m { order: 2; margin-top: 26px; margin-bottom: 0; }
+  .kg.den > canvas { order: 4; margin-top: 0; }
+  .kg.den .kg-c { order: 6; }
+  .ks.lil .ks-k { border-bottom-color: var(--raw-night-950); }
+}

@@ -1,0 +1,68 @@
+/* Только /uslugi/yandex-direkt/. Общие компоненты - site.css */
+.tabl.tri td:first-child { width: 24%; }
+.tabl.tri td:nth-child(2) { width: 42%; }
+.tabl .pusto { color: var(--t3); }
+.tabl.dva-st td:first-child { width: 52%; font-weight: 400; }
+.tabl.dva-st td:last-child { color: var(--t); font-weight: 500; }
+
+@media (min-width: 961px) { #cena h2, #byudzhet h2, #stranica h2 { grid-row: 1 / span 2; } }
+
+/* Расчёт цены заявки: слева условия, справа итог, вместе - форма блока */
+.raschet { display: grid; grid-template-columns: 5fr 7fr; gap: 0; margin-top: clamp(32px, 4vw, 64px); }
+.r-pole { padding: clamp(32px, 4vw, 64px) clamp(22px, 3vw, 48px) clamp(24px, 2.6vw, 40px); }
+.r-itog { padding: clamp(32px, 4vw, 64px) clamp(22px, 3.4vw, 56px) clamp(32px, 4vw, 64px); display: flex; flex-direction: column; }
+.r-podp { font-size: var(--k-mel); color: var(--t3); }
+.r-pole .r-podp { margin-bottom: 14px; }
+.r-pole label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; padding: 14px 0 10px; border-top: 1px solid var(--lin); }
+.r-pole label > span:first-child { color: var(--t2); }
+.r-pole output { font: var(--ves) clamp(20px, 1.8vw, 28px)/1.2 var(--font-display); letter-spacing: -.025em; white-space: nowrap; }
+.r-pole input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(90deg, #6E55FF var(--x, 50%), #3A3549 0) 0 50% / 100% 6px no-repeat; cursor: ew-resize; }
+.r-pole input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 38px; border: 0; border-radius: 0; background: var(--raw-white); }
+.r-pole input::-moz-range-thumb { width: 26px; height: 38px; border: 0; border-radius: 0; background: var(--raw-white); }
+.r-sum { font: var(--ves) clamp(60px, 10.4vw, 176px)/.92 var(--font-display); letter-spacing: -.06em; margin: clamp(18px, 3vw, 48px) 0 14px -.04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.r-sum.dl { font-size: clamp(46px, 7.4vw, 124px); }
+.r-form { font-size: var(--k-lid); color: var(--t2); }
+.r-itog dl { margin-top: auto; padding-top: 32px; }
+.r-itog dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; border-top: 1px solid var(--lin); padding: 14px 0; }
+.r-itog dt { color: var(--t2); }
+.r-itog dd { font: var(--ves) clamp(22px, 2.1vw, 34px)/1.1 var(--font-display); letter-spacing: -.03em; white-space: nowrap; }
+.r-itog > .r-net { border-top: 1px solid var(--lin); padding-top: 14px; font-weight: 600; color: var(--raw-violet-600); }
+html:not(.js) .r-pole input, html:not(.js) .r-js { display: none; }
+
+.voprosy-sv b { display: block; font: var(--ves) clamp(20px, 1.9vw, 30px)/1.2 var(--font-display); letter-spacing: -.025em; color: var(--t); margin-bottom: 4px; }
+
+.tabl.razbor .t-shap > * { white-space: normal; }
+.tabl.razbor td.im { width: 20%; }
+.tabl.razbor .t-shap > :nth-child(2) { width: 148px; }
+.tabl.razbor .chast { white-space: nowrap; color: var(--t); font-weight: 500; width: 148px; }
+.tabl.razbor .ob { color: var(--akc); font-weight: 600; width: 25%; }
+
+/* Строка поиска: та же, что над прохожими в сцене */
+.zapr { display: inline-block; position: relative; padding: .5em .8em .5em 2.4em; background: var(--raw-night-900); color: var(--raw-white); font-weight: 600; line-height: 1.2; }
+.zapr::before { content: ""; position: absolute; left: .85em; top: .72em; width: .72em; height: .72em; border: .14em solid currentColor; border-radius: 50%; }
+.zapr::after { content: ""; position: absolute; left: 1.5em; top: 1.42em; width: .45em; height: .14em; background: currentColor; transform: rotate(45deg); }
+
+/* Выдача и сводка: объявление под запросом, рядом то, что считаем каждую неделю */
+.obyavl { display: grid; grid-template-columns: 7fr 5fr; margin-top: clamp(32px, 4vw, 64px); }
+.vyd { background: var(--raw-violet-300); padding: clamp(24px, 4vw, 64px); }
+.vyd > .zapr { display: block; font-size: clamp(18px, 1.8vw, 30px); }
+.vyd-o { background: var(--raw-white); padding: clamp(18px, 2.2vw, 36px); color: var(--raw-night-900); }
+.vyd-a { display: flex; align-items: center; gap: 12px; color: #5F5A6E; }
+.vyd-a svg { width: 34px; fill: var(--raw-violet-600); } .vyd-a > :last-child { margin-left: auto; }
+.vyd-z { margin: .5em 0 .4em; font: 600 clamp(27px, 3.1vw, 54px)/1.04 var(--font); letter-spacing: -.04em; color: var(--raw-violet-600); }
+.svod-n { padding: clamp(24px, 3vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.svod-n > :last-child { color: var(--t2); max-width: 22em; }
+.sv-f { display: grid; font: 600 clamp(28px, 3.2vw, 56px)/1.06 var(--font); letter-spacing: -.04em; }
+.sv-f > * { grid-column: 2; } .sv-f > i { grid-column: 1; font-style: normal; color: var(--akc); width: 1em; } .sv-f > i + * { grid-row: auto; }
+.sv-f { grid-template-columns: auto 1fr; } .sv-f > :nth-child(2), .sv-f > :nth-child(3) { grid-row: 2; } .sv-f > :nth-child(4), .sv-f > :nth-child(5) { grid-row: 3; } .sv-f > b { color: var(--akc); }
+
+.kg-c dt small { display: block; font-size: var(--k-mel); color: #E4DEFF; }
+@media (min-width: 1101px), (min-width: 341px) and (max-width: 759px) { .kg-c > div { align-items: center; } }
+@media (min-width: 760px) { .ks-s > :last-child { min-height: calc(100svh - var(--shap)); } }   /* последний шаг стоит на экране целиком */
+
+@media (max-width: 880px) { .tabl.razbor .chast::before { white-space: normal; } .tabl td.pusto { display: none; } }
+@media (max-width: 960px) { .raschet { grid-template-columns: 1fr; } .r-itog dl { margin-top: 0; } .r-sum { font-size: clamp(64px, 19vw, 176px); } .r-sum.dl { font-size: clamp(44px, 14vw, 124px); } }
+@media (max-width: 760px) {
+  .obyavl { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) { .kg-p input[data-zapros] { font-size: 16px; padding: 0 14px; } }

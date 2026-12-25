@@ -1,0 +1,102 @@
+/* Только страница /keysy/neyroshtorm/ */
+.nw { white-space: nowrap; }
+.set > * + :is(.ks-tri, .ks-cv, .ks-sh, .ks-pl, .ks-nos, .kz-e16) { margin-top: clamp(32px, 3.6vw, 60px); }
+
+.ks-tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ks-tri > li { display: grid; gap: clamp(28px, 4vw, 64px); padding: clamp(20px, 5vw, 84px) clamp(20px, 5vw, 84px) 24px; }
+.ks-tri svg { width: 100%; }
+.ks-tri span { font-size: var(--k-mel); line-height: 1.4; color: #0C0A12; } .ks-tri > :first-child span { color: #fff; } .ks-tri > :last-child span { color: var(--raw-fog); }
+.ks-tri b { font-weight: 500; }
+
+.ks-px { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--prom); }
+.ks-px > li { display: grid; grid-template-rows: auto 88px auto; }
+.ks-px .px { width: 100%; height: auto; image-rendering: pixelated; }
+.ks-px span { align-self: end; height: 64px; display: flex; align-items: flex-end; }
+.ks-px b { padding-top: 12px; font-weight: 500; }
+
+.ks-cv { display: grid; grid-template-columns: 3fr 3fr 2fr 2fr 2fr; gap: 24px 0; }
+.ks-cv > li { display: flex; flex-direction: column; min-height: 420px; }
+.ks-cv h3 { font-size: clamp(18px, 1.5vw, 24px); margin: 0 0 14px; }
+.ks-cv div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 18px; font-size: var(--k-mel); line-height: 1.35; }
+.ks-cv > :first-child > div + div { box-shadow: inset 0 1px 0 rgba(244, 242, 250, .16); }
+.ks-cv > :nth-child(3) > div { box-shadow: inset 0 0 0 1px rgba(12, 10, 18, .14); }
+.ks-cv b { font-weight: 500; }
+.ks-sh, .ks-pl { display: grid; grid-template-columns: 8fr 4fr; gap: 32px var(--prom); align-items: end; }
+.ks-on p { font-size: clamp(52px, 8.4vw, 150px); line-height: 1.04; letter-spacing: -.05em; }
+.ks-sh > div + div p { color: var(--t2); margin-bottom: 32px; } .ks-sh img { width: 100%; height: auto; }
+.ks-pl { grid-template-columns: 3fr 6fr; gap: 24px clamp(28px, 4vw, 64px); padding-top: clamp(28px, 3vw, 48px); border-top: 1px solid var(--lin); }
+.ks-pl img { width: 100%; height: auto; } .ks-pl p { color: var(--t2); max-width: 640px; }
+
+.ks-nos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px var(--prom); align-items: end; }
+.ks-nos img:not(.vkladka img) { width: 100%; height: auto; }
+.ks-nos figcaption { margin-top: 12px; font-size: var(--k-mel); line-height: 1.4; color: var(--t3); }
+.ks-n1 { grid-column: 1 / 8; } .ks-n2 { grid-column: 8 / -1; } .ks-n3 { grid-column: 1 / 8; } .ks-n4 { grid-column: 8 / 11; }
+.ks-n1 { grid-row: 1; } .ks-n2 { grid-row: 1; }
+.ks-n3 .vkladka { font-size: 18px; } .ks-n3 .vkladka > span { height: 48px; padding-right: 90px; } .ks-n3 .vkladka > i { padding: 22px 24px; }
+.ks-ruk .okno { border-radius: 0; }
+
+@media (max-width: 760px) {
+  .ks-tri { grid-template-columns: 1fr; } .ks-tri > li { grid-template-columns: 30% minmax(0, 1fr); gap: 20px; align-items: end; padding: 32px 16px 32px 32px; }
+  .ks-sh { grid-template-columns: 1fr; }
+  .ks-px { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
+  .ks-cv { grid-template-columns: 1fr; gap: 6px; } .ks-cv > li { flex-direction: row; min-height: 0; } .ks-cv h3 { flex: 0 0 76px; align-self: center; margin: 0; font-size: 16px; } .ks-cv div { min-width: 0; min-height: 76px; padding: 10px 8px; font-size: 15px; }
+  .ks-pl { grid-template-columns: 108px minmax(0, 1fr); align-items: start; gap: 18px; }
+  .ks-nos > figure { grid-column: 1 / -1; grid-row: auto; } .ks-nos > .ks-n4 { grid-column: 1 / 6; }
+  .ks-n3 .vkladka > span { padding-right: 40px; }
+  #nositeli > .set > h2 { order: -2; } #nositeli > .set > .ks-nos { order: -1; margin-top: 0; } #nositeli .svern-kn { margin-top: 28px; } #nositeli > .set > .spis { margin-top: 24px; }   /* картинки сразу под заголовком, список под кнопкой */
+}
+@media (min-width: 761px) and (max-width: 960px) { #nositeli > .set > .spis { margin-top: 0; } }   /* спрятанная кнопка стоит между заголовком и списком */
+@media (max-width: 359px) { .ks-cv > li { flex-wrap: wrap; } .ks-cv h3 { flex-basis: 100%; margin: 8px 0; } }
+
+/* ---------- 24.12.2026: знак как квартал ---------- */
+.kz-g > canvas { cursor: pointer; }
+.kz-m { max-width: 24em; margin-top: auto; padding-top: 22px; }
+@media (prefers-reduced-motion: reduce) { .kz-m { display: none; } }   /* знак стоит на месте, подсказка о наведении не нужна */
+
+/* Двенадцать рисунков: лиловый столбец находок стекает в готовый знак */
+.kz { padding-top: var(--verh); background: var(--raw-night-950); }
+.kz-h { padding: 0 var(--pole) clamp(36px, 4.4vw, 76px); }
+.kz-h h2 { font-size: var(--k-h2); max-width: 11em; }
+.kz-h .otvet { margin-top: 22px; max-width: 38em; }
+.kz-r { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
+.kz-t { padding: clamp(24px, 2.6vw, 44px) clamp(20px, 2.4vw, 40px) clamp(24px, 2.6vw, 44px) var(--pole); display: flex; flex-direction: column; border-top: 1px solid #2E293C; }
+.kz-t h3 { font-size: clamp(30px, 3.4vw, 62px); letter-spacing: -.045em; line-height: 1; }
+.kz-t p { margin-top: 14px; color: var(--raw-fog); line-height: 1.45; } .kz-t p + p { margin-top: auto; padding-top: 18px; color: var(--raw-white); }
+.kz-p { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kz-p > li { position: relative; display: grid; place-items: center; aspect-ratio: 1; align-self: stretch; width: 100%; background: #17141F; color: var(--raw-white); }
+.kz-r:nth-child(odd) .kz-p > li:nth-child(1), .kz-r:nth-child(even) .kz-p > li:nth-child(2) { background: var(--raw-night-900); }
+.kz-p > .vz.vz { background: var(--raw-violet-600); }
+.kz-p svg { width: 54%; overflow: visible; transition: transform .9s cubic-bezier(.4, 0, .1, 1); }
+.kz-p span { position: absolute; left: clamp(12px, 1.3vw, 22px); right: 8px; bottom: clamp(10px, 1.1vw, 18px); font-size: var(--k-mel); line-height: 1.2; color: var(--raw-fog); }
+.kz-p .vz span { color: #fff; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .kz-p .vz:hover svg { transform: rotate(180deg); } }
+.kz-i { grid-template-columns: minmax(0, 10fr) minmax(0, 3fr); background: var(--raw-violet-600); color: #fff; align-items: center; }
+.kz-i .kz-t { border: 0; padding-top: clamp(40px, 5vw, 88px); padding-bottom: clamp(40px, 5vw, 88px); }
+.kz-i .kz-t h3 { font-size: var(--k-h2); max-width: 9em; } .kz-i .kz-t p { color: #fff; font-size: var(--k-lid); max-width: 26em; margin-top: 22px; }
+.kz-i > svg { width: 54%; justify-self: center; }
+
+/* Чертёж по шагам */
+.ks-k > svg { display: block; width: 57%; height: 100%; margin-left: 43%; padding: clamp(12px, 2vw, 36px) clamp(12px, 2vw, 36px) clamp(12px, 2vw, 36px) 0; font: 500 7px Onest, Arial, sans-serif; }
+@media (min-width: 760px) { .kz-s .ks-s > :last-child { min-height: calc(100svh - var(--shap)); } }
+.kz-e { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px clamp(28px, 5vw, 84px); align-items: end; }
+.kz-e p { border: 0; padding: 0; }
+
+/* Анимация и шесть кадров */
+.set > .zanovo { margin-top: 24px; justify-self: start; }
+.kz-k { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(32px, 3.6vw, 60px); }
+.kz-k > li { display: grid; align-content: start; padding-right: 18px; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.35; color: var(--raw-fog); }
+.kz-k img { width: calc(100% + 18px); max-width: none; height: auto; margin-bottom: 14px; }
+.kz-k b { color: var(--raw-white); font-size: clamp(20px, 1.6vw, 28px); letter-spacing: -.02em; margin-bottom: 4px; transition: color .2s; }
+.kz-k .tut b, .kz-k .tut span { color: var(--raw-violet-300, #A99BFF); }
+
+@media (max-width: 1080px) { .kz-k { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; } .kz-r:not(.kz-i) { grid-template-columns: 1fr; } .kz-t { padding-right: var(--pole); } .kz-t p + p { margin-top: 0; padding-top: 10px; } }
+@media (max-width: 759px) {
+  .kz-m { margin-top: 0; padding-top: 14px; }
+  .kz-g > canvas { height: 100vw !important; margin-top: 18px !important; }
+  .kz-h h2 { font-size: min(10.6vw, 50px); }
+  .kz-p > li { aspect-ratio: auto; grid-template-rows: auto 1fr; padding: 18px 0 12px; gap: 14px; align-items: start; } .kz-p svg { width: 66%; } .kz-p span { position: static; justify-self: start; padding: 0 6px 0 10px; font-size: 15px; }
+  .kz-i { grid-template-columns: 1fr; padding-bottom: 48px; } .kz-i .kz-t { padding-bottom: 28px; } .kz-i .kz-t h3 { font-size: min(10.6vw, 50px); } .kz-i > svg { width: 62%; }
+  .ks-k > svg { width: 100%; margin: 0; padding: 8px; }
+  .kz-e { grid-template-columns: 1fr; }
+  .kz-k { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+}

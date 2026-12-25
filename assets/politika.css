@@ -1,0 +1,15 @@
+/* /politika/: название на лиловом, разделы в две колонки: слева заголовок, справа текст */
+.polit-v { padding: clamp(40px, 5vw, 86px) 0 clamp(36px, 4vw, 66px); }
+.polit-v h1 { font-size: var(--k-h1); max-width: 11em; }
+.polit-v .set > p { margin-top: 20px; color: #F0EDFF; }
+.polit { padding: clamp(32px, 3.2vw, 56px) 0 clamp(44px, 4.6vw, 84px); }
+.polit > .set + .set { margin-top: clamp(20px, 2vw, 34px); }
+.polit > .bok::before { content: ""; grid-column: 1 / -1; border-top: 2px solid var(--raw-night-900); margin-bottom: clamp(14px, 1.3vw, 22px); }
+.polit .set.bok > h2 { grid-row: 2 / span 40; font-size: clamp(24px, 2.2vw, 36px); line-height: 1.12; letter-spacing: -.03em; }
+.polit .set > h3 { font-size: clamp(20px, 1.6vw, 25px); margin: 24px 0 4px; }
+.polit .set > h2 + h3 { margin-top: 0; }
+.polit .set > ul { max-width: 640px; }
+.polit li { padding: 8px 0; border-top: 1px solid var(--lin); color: var(--t2); } .polit li:first-child { border-top: 0; }
+.polit li strong { color: var(--t); }
+.polit .set > ul + p { margin-top: 1em; }
+@media (max-width: 960px) { .polit .set.bok > h2 { grid-row: auto; margin-bottom: 14px; } }

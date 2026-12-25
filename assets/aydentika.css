@@ -1,0 +1,10 @@
+/* Страница /uslugi/aydentika/. Общие компоненты - site.css */
+.list2 > .sosedi-v { background: var(--raw-night-950); padding: 4px; gap: 4px; }   /* чёрная рамка: лиловая вывеска не сливается с лиловым разделом */
+@media (max-width: 760px) {
+  .nositeli > figure:last-child { display: none; }    /* щит на телефоне меньше аватара и ничего не показывает */
+  .spis > .svern-kn { margin-bottom: 24px; }          /* кнопка «Подробности» внутри списка: в закрытом виде она его и заканчивает */
+  .svern .spis:has(> .svern-kn) { border-bottom: 0; }
+  .svern .spis > .svern-kn { margin-bottom: 0; }
+  #dogovor .spis { display: flex; flex-direction: column; }
+  #dogovor .spis > li:not([data-tel]) { order: -1; }  /* условия об оплате и о неподошедших направлениях стоят над кнопкой */
+}

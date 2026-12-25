@@ -1,0 +1,129 @@
+/* Только страница /uslugi/videoprodakshn/ */
+.v-cena .im { width: 21%; }
+.v-cena .im small { display: block; font: 400 var(--k-mel)/1.4 var(--font); letter-spacing: 0; color: var(--t3); }
+.v-rost > li { padding: 14px 0; border-top: 1px solid var(--lin); color: var(--t2); }
+.v-rost { border-bottom: 1px solid var(--lin); }
+
+/* Монтажный стол. Без скрипта - три примера в ряд с обычным видео. Со скриптом - один экран, под ним лента из трёх кусков и бегунок */
+.set > .mont { margin-top: clamp(28px, 3vw, 52px); }
+.mont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--prom); position: relative; }
+.mo-sc { position: relative; background: var(--raw-night-950); overflow: hidden; }
+.sr-fon { background: #1C4A8F; }
+.ob-fon { background: #1D1118; }
+.mo-sc video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.mo-sc > svg { width: 100%; aspect-ratio: 16 / 10; padding: 4% 0; }
+.mo-l { display: none; }
+.mo-tx { margin-top: 18px; }
+.mo-tx h3 { margin-bottom: 4px; }
+.mo-tx p + p { margin-top: 12px; color: var(--t2); }
+@media (min-width: 881px) {
+  .mont.zhiv { grid-template-columns: minmax(0, 3.55fr) minmax(0, 4fr) minmax(0, 3.2fr); gap: 0 var(--shch); }
+  .mont.zhiv > li { display: contents; }
+  .mont.zhiv .mo-sc { grid-column: 1 / -1; grid-row: 1; height: min(calc((100vw - 2 * var(--pole)) * .5625), calc(100svh - var(--shap) - 150px)); min-height: 380px; visibility: hidden; }
+  .mont.zhiv > :nth-child(1) > :is(.mo-l, .mo-tx) { grid-column: 1; } .mont.zhiv > :nth-child(2) > :is(.mo-l, .mo-tx) { grid-column: 2; } .mont.zhiv > :nth-child(3) > :is(.mo-l, .mo-tx) { grid-column: 3; }
+  .mont.zhiv > .tut .mo-sc { visibility: visible; }
+  .mont.zhiv .mo-sc video, .mont.zhiv .mo-sc > svg { width: 100%; height: 100%; aspect-ratio: auto; }
+  .mont.zhiv .mo-sc > svg { padding: 3.5vh 0; }
+  .mont.zhiv .mo-l { display: block; grid-row: 2; height: 84px; margin-top: var(--shch); }
+  .mont.zhiv .mo-l img { width: 100%; height: 100%; object-fit: cover; opacity: .42; transition: opacity .4s; }
+  .mont.zhiv > .tut .mo-l img { opacity: 1; }
+  .mont.zhiv .mo-tx { grid-row: 3; margin-top: 0; padding: 22px clamp(12px, 2vw, 36px) 0 0; border-top: 4px solid transparent; transition: border-color .4s; }
+  .mont.zhiv > .tut .mo-tx { border-color: var(--raw-violet-500); }
+}
+/* Бегунок поверх ленты */
+.mo-pult { display: none; }
+@media (min-width: 881px) {
+  .mont.zhiv .mo-pult { display: block; grid-column: 1 / -1; grid-row: 2; position: relative; height: 84px; margin-top: var(--shch); z-index: 2; }
+}
+.mo-pult input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.mo-pult i { position: absolute; left: 0; top: -10px; bottom: -10px; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 2px var(--raw-night-950); pointer-events: none; }
+.mo-pult i::before { content: attr(data-t); position: absolute; top: 10px; left: 100%; padding: 5px 9px; background: #fff; color: var(--raw-night-900); font: 500 15px/1.2 var(--font); font-style: normal; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mo-pult i.sprava::before { left: auto; right: 100%; }
+.mo-pult input:focus-visible ~ i { outline: 3px solid var(--akc); outline-offset: 3px; }
+.mo-pult button { position: absolute; right: 0; bottom: calc(100% + var(--shch)); min-height: 48px; min-width: 132px; padding: 0 22px; border: 0; background: var(--raw-white); color: var(--raw-night-900); font: 500 16px var(--font); cursor: pointer; }
+.mo-pult button:hover { background: var(--raw-violet-600); color: #fff; }
+
+/* Три формата: та же сцена из ролика на стене, собранная под каждый кадр */
+.tri { display: grid; grid-template-columns: 16fr 9fr 5.0625fr; gap: 0 var(--prom); margin-top: clamp(28px, 3vw, 52px); }
+.tri svg { width: 100%; }
+.tri b { display: block; margin-top: 16px; font: var(--ves) clamp(22px, 2.4vw, 40px)/1 var(--font-display); letter-spacing: -.045em; }
+.tri span { display: block; margin-top: 6px; font-size: var(--k-mel); color: var(--t3); }
+
+@media (max-width: 880px) {
+  .mont { grid-template-columns: 1fr; gap: 44px; }
+  .mo-sc { margin: 0 calc(var(--pole) * -1); }
+  .v-cena td.pr::before { display: none; }
+}
+@media (max-width: 760px) {
+  .tri { grid-template-columns: 16fr 9fr; gap: 28px var(--prom); }
+  .tri .t169 { grid-column: 1 / -1; }
+  .tri b { font-size: 28px; }
+}
+
+/* Первый экран: ночь, экран на углу дома */
+.kg .v-c3 dd small { font: 400 var(--k-mel)/1 var(--font); letter-spacing: 0; }
+
+/* Тот же дом по шагам, тоже ночью */
+.v-ks, .v-ks .ks-e { background: var(--raw-night-950); color: var(--raw-white); }
+.v-ks { --t: #fff; --akc: var(--raw-violet-300); --kn: var(--raw-violet-600); --kn-t: #fff; --kn-h: var(--raw-white); --kn-ht: var(--raw-night-900); }
+.v-ks .ks-s p { color: var(--raw-fog); }
+.v-ks .ks-s .v-c { color: var(--raw-white); margin-top: 16px; }
+.v-c b { font-size: 1.16em; letter-spacing: -.02em; margin-right: .5em; white-space: nowrap; }
+.v-ks .knopki { margin-top: 26px; }
+.v-ks .ks-s > * { min-height: 66svh; }
+.ks-s > [id] { scroll-margin-top: calc(12svh - 24px); }   /* шапку уже учёл scroll-padding-top */
+.v-ks .ks-e { border-top: 1px solid #2E293C; }
+.v-ks .ks-e ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px calc(var(--prom) * 2); color: var(--raw-fog); }
+
+/* Вертикальные ролики: пять кадров одного месяца */
+.v-put { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px var(--prom); margin-top: clamp(28px, 3.4vw, 56px); }
+.v-put svg { width: 100%; font-family: var(--font); }
+.v-put h3 { margin-top: 18px; }
+.v-put p { margin-top: 8px; color: var(--t2); }
+
+/* Три условия месяца одной строкой */
+.v-tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 calc(var(--prom) * 2); margin-top: clamp(28px, 3vw, 48px); }
+.v-tri > li { padding: 18px 0; border-top: 1px solid var(--lin); color: var(--t2); }
+.v-tri b { display: block; margin-bottom: 4px; color: var(--t); }
+
+/* Этапы: один и тот же ролик от текста до трёх форматов */
+.v-k { width: 100%; margin: 2px 0 22px; font-family: var(--font); }   /* в одну колонку картинка стоит внутри своего этапа */
+@media (min-width: 961px) {
+  .v-k { width: calc(100% + 2 * clamp(14px, 1.5vw, 24px)); max-width: none; margin: -46px calc(clamp(14px, 1.5vw, 24px) * -1) 26px; }
+  .v-et > li:first-child .v-k { width: calc(100% + clamp(18px, 2vw, 32px) + clamp(14px, 1.5vw, 24px)); margin-left: calc(clamp(18px, 2vw, 32px) * -1); }
+}
+
+@media (max-width: 759px) {
+  .v-ks .ks-k { background: var(--raw-night-950); border-bottom-color: var(--raw-violet-600); }
+  .v-ks .ks-s > * { min-height: 50svh; }
+  .ks-s > [id] { scroll-margin-top: calc(46svh - 24px); }
+  .v-ks .ks-e ul { grid-template-columns: 1fr; }
+  .v-tri { grid-template-columns: 1fr; }
+  .v-put { grid-template-columns: 1fr; gap: 0; }
+  .v-put > li { display: grid; grid-template-columns: 96px 1fr; grid-template-rows: auto 1fr; column-gap: 20px; padding: 16px 0; border-top: 1px solid var(--lin); }
+  .v-put svg { grid-row: 1 / span 2; }
+  .v-put h3 { margin-top: 0; }
+}
+
+/* Месяц вертикальных роликов */
+.set > .v-h { margin-top: clamp(48px, 5.6vw, 96px); font-size: clamp(26px, 2.5vw, 44px); line-height: 1.1; letter-spacing: -.03em; }
+.v-put { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.v-put h4 { margin-top: 18px; font-size: var(--k-h3); line-height: 1.2; letter-spacing: -.02em; }
+.v-put h4 small { display: block; margin-top: 4px; font: 400 var(--k-mel)/1.3 var(--font); letter-spacing: 0; color: var(--t2); }
+.v-h + .v-put, .v-h + .v-mes { margin-top: clamp(24px, 2.6vw, 44px); }
+.v-mes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 4px; margin-bottom: clamp(24px, 2.6vw, 40px); }
+.v-mes li { padding: 16px 16px 22px; background: #4C31CC; }
+.v-mes .vy { background: var(--la); color: #0C0A12; }
+.v-mes i { font-style: normal; font-size: var(--k-mel); }
+.v-mes b { display: block; margin: clamp(28px, 3.4vw, 60px) 0 10px; font: var(--ves) clamp(24px, 2.1vw, 36px)/1.05 var(--font-display); letter-spacing: -.035em; }
+.v-mes p { margin: 0; color: inherit; }
+.v-dva { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px var(--prom); margin-top: clamp(24px, 2.6vw, 44px); align-items: start; }
+.v-dva figure { margin: 0; }
+.v-dva svg { display: block; width: 100%; font-family: var(--font); }
+.v-dva figcaption { margin-top: 14px; color: var(--t2); }
+.v-dva div { grid-column: span 3; padding-left: clamp(0px, 2vw, 40px); }
+.v-dva div p { max-width: 34em; margin: 0 0 1em; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.45; }
+@media (max-width: 760px) { .v-dva { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .v-dva div { grid-column: 1 / -1; padding: 0; } }
+@media (min-width: 761px) and (max-width: 1100px) { .v-put { gap: 24px 14px; } .v-put h4 { font-size: 16px; hyphens: auto; } .v-put p { font-size: 15px; } }
+@media (max-width: 1100px) { .v-mes { grid-template-columns: 1fr; gap: 4px; } .v-mes li { display: grid; grid-template-columns: 6.2em 8.6em 1fr; gap: 0 14px; align-items: baseline; padding: 14px 16px; } .v-mes b { margin: 0; font-size: 22px; } }
+@media (max-width: 760px) { .v-put { grid-template-columns: 1fr; } .v-put h4 { margin-top: 0; } .v-mes li { display: block; } .v-mes b { margin: 4px 0; } }

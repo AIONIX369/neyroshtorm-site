@@ -1,0 +1,122 @@
+/* Главная «Квартал»: принятый макет ../site-varianty-2026-12-23/kvartal/ (24.12.2026). Общее - site.css и kvartal.css, здесь только своё */
+.krup { font-size: clamp(43px, 5.7vw, 112px); font-weight: 600; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+.g-lid { font-size: clamp(18px, 1.4vw, 24px); line-height: 1.4; }
+
+/* 1. Первый экран */
+.g1 { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; align-items: flex-start; min-height: max(620px, calc(100svh - var(--shap))); padding: clamp(12px, 3.6vh, 48px) 0 clamp(20px, 4vh, 48px) var(--pole); background: var(--raw-violet-600); color: var(--raw-white); }
+.g1 > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.g1 > * { width: calc(min(49vw, 940px + var(--pole)) - var(--pole)); }
+.g1 h1 { font-size: clamp(43px, 5.7vw, 112px); line-height: .98; min-height: 2.96em; }
+.g1 h1 i { font-style: normal; color: var(--la); }
+.g1 .g-lid { max-width: 25em; min-height: 5.6em; margin-top: 20px; }
+.g-fo { margin-top: auto; display: flex; max-width: 560px; }
+.g-fo label { flex: 1; min-width: 0; }
+.g-fo input, .g5 input { display: block; width: 100%; height: 64px; padding: 0 20px; border: 0; border-radius: 0; background: var(--raw-white); color: var(--raw-night-900); font: 500 20px var(--font); }
+.g-fo input::placeholder { color: #6b6578; opacity: 1; }
+.g-fo input:focus-visible, .g-fo .kn:focus-visible, .g5 input:focus-visible { outline: 3px solid var(--la); outline-offset: 3px; }
+.g-fo .kn { --kn: var(--raw-night-950); --kn-t: var(--raw-white); --kn-h: var(--la); --kn-ht: var(--raw-night-950); min-height: 64px; min-width: 205px; font-size: 18px; white-space: nowrap; }
+.g1.da .g-fo .kn { --kn-h: #2A2438; --kn-ht: var(--raw-white); }   /* лаймовая тут только ссылка дальше, «Вернуть как было» - второе действие */
+.g-fo .kn, #k3 { transition: background-color .25s, color .25s; }
+.g-mel { margin-top: 8px; min-height: 44px; display: flex; align-items: center; font-size: 16px; line-height: 1.25; color: #E4DEFF; }
+.g-mel a { padding: 8px 0; font-weight: 600; font-size: 20px; letter-spacing: -.015em; color: var(--la); text-decoration-thickness: 2px; }
+
+/* 2. Три секунды */
+html { overflow-anchor: none; }   /* текст игры меняет высоту: заголовок остаётся на месте, вниз сдвигаются витрины */
+.g2 { position: relative; display: flex; flex-direction: column; min-height: max(640px, calc(100svh - var(--shap))); background: var(--raw-night-900); color: var(--raw-white); }
+.g2 .ver { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 0 40px; align-items: start; padding: clamp(28px, 5.6vh, 76px) var(--pole) clamp(22px, 3.4vh, 44px); }
+.g2 h2 { max-width: 10em; }
+.g2 .g-lid { max-width: 33em; min-height: 5.6em; margin: 20px 0 22px; color: var(--raw-fog); }
+#k3 { --kn-t: var(--raw-night-950); --kn-ht: var(--raw-night-950); position: relative; isolation: isolate; overflow: hidden; min-width: 210px; background: var(--la); font-size: 18px; }
+@media (hover: hover) { #k3:hover { background: var(--raw-white); } }
+#k3[aria-disabled="true"] { background: none; color: var(--raw-fog); box-shadow: inset 0 0 0 1.5px #4A4459; cursor: default; }   /* идёт отсчёт: кнопка на месте, фокус с неё не уходит */
+#k3::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--raw-white); transform: scaleX(0); transform-origin: 0 0; }
+#k3.zhdu::before { transform: none; transition: transform 8s linear; }
+html:not(.kv-js) #k3 { display: none; }
+.g2 .cif { padding-top: .05em; font-weight: 600; font-size: clamp(160px, 25vw, 460px); line-height: .74; letter-spacing: -.06em; color: var(--raw-violet-500); font-variant-numeric: tabular-nums; }
+.g2 .ul { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: clamp(240px, calc(91svh - var(--shap) - 11.2vw - 230px), 560px); border-bottom: 14px solid #2b2638; }
+.g2 .ma { position: relative; overflow: hidden; display: grid; grid-template-rows: 27% 1fr; min-width: 0; background: #332E42; transition: opacity .5s; }
+.g2 .vv { display: grid; place-items: center; padding: 4px 8px; background: #D3CEDF; color: #4b4658; font-weight: 600; font-size: clamp(13px, 1.28vw, 24px); line-height: 1.1; text-align: center; hyphens: manual; }
+.g2 .ma:nth-child(2) .vv { background: #C5BFD3; } .g2 .ma:nth-child(3) .vv { background: #DDD9E6; } .g2 .ma:nth-child(5) .vv { background: #CBC5D8; }
+.g2 .ma:nth-child(1) .vv, .g2 .ma:nth-child(5) .vv { text-transform: uppercase; }
+.g2 .vt { position: relative; min-height: 0; }
+.g2 .vt svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g2 .ma.k { background: var(--raw-violet-300); }
+.g2 .k .vv { background: var(--raw-violet-600); color: var(--raw-white); font-size: clamp(23px, 3.05vw, 58px); letter-spacing: -.05em; }
+.g2 .zh { transition-duration: .55s; }
+.g2 .ma:nth-child(even) .zh { transition-delay: .05s; } .g2 .ma:nth-child(3n) .zh { transition-delay: .09s; }
+.g2[data-s="3"] .ma:not(.k) { opacity: .42; }
+
+/* 3. Услуги: город стоит, шаги едут рядом. Основа - .ks из kvartal.css, здесь шаг высотой в экран и цены */
+.g3 .ks-s > * { min-height: calc(100svh - var(--shap)); width: min(43vw + var(--pole) * .4, 780px + var(--pole)); }
+.kv-js .g3 .ks-s > :not(.t) > * { opacity: 1; }
+.g3 .krup { font-size: clamp(43px, 5.7vw, 112px); line-height: .98; }
+.g3 .g-lid { margin-top: 20px; max-width: 27em; font-size: clamp(18px, 1.4vw, 24px); line-height: 1.4; }
+.g3 .us { margin-top: 20px; font-weight: 600; font-size: clamp(20px, 1.7vw, 29px); line-height: 1.15; letter-spacing: -.025em; }
+.g3 .us a { text-decoration-thickness: 2px; } .g3 a:hover { color: var(--raw-violet-600); }
+.g3 .us + .g-lid { margin-top: 10px; }
+.g3 .ce { width: 100%; max-width: 540px; margin-top: 26px; border-top: 2px solid var(--raw-night-900); }
+.g3 .ce li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #b9b2c9; font-size: 18px; line-height: 1.3; }
+.g3 .ce li span:last-child { font-weight: 600; white-space: nowrap; }
+.g3 .esh { position: relative; max-width: none; margin: 0; padding: clamp(24px, 4vw, 56px) var(--pole) clamp(44px, 6vw, 90px); display: flex; flex-wrap: wrap; gap: 10px 48px; background: var(--raw-paper); font-size: clamp(18px, 1.4vw, 24px); }
+
+/* 4. Работы */
+.g4 { padding: clamp(60px, 8vw, 130px) var(--pole); background: var(--raw-night-900); color: var(--raw-white); }
+.g4 .vits { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(44px, 5vw, 84px) clamp(16px, 2vw, 32px); margin-top: clamp(32px, 4vw, 64px); }
+.g4 .vit { display: block; min-width: 0; text-decoration: none; }
+.g4 .vyv { font-size: clamp(26px, 2.7vw, 50px); letter-spacing: -.04em; }
+.g4 .okv { aspect-ratio: 16 / 10; background: #262232; }
+.g4 .vit p { margin-top: 16px; max-width: 34em; font-size: 18px; line-height: 1.45; color: var(--raw-fog); }
+.g4 u { color: var(--raw-white); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.g4 .vit:hover u { color: var(--la); }
+.g4 .vit:focus-visible { outline: 3px solid var(--la); outline-offset: 6px; }
+.g4 .svoy { display: grid; place-items: center; height: 100%; background: var(--raw-white); }
+.g4 .svoy img { width: min(46%, 270px); height: auto; }
+.g4 .vse { margin-top: clamp(40px, 4.4vw, 72px); font-weight: 600; font-size: clamp(20px, 1.7vw, 29px); letter-spacing: -.025em; }
+.g4 .vse a { display: inline-block; padding: 8px 0; text-decoration-thickness: 2px; } .g4 .vse a:hover { color: var(--la); }
+
+/* 5. Студия и статьи */
+.g6 blockquote { font-weight: 600; font-size: clamp(25px, 2.7vw, 50px); line-height: 1.12; letter-spacing: -.035em; text-wrap: pretty; }
+.g6 .set > div > blockquote + p { margin-top: clamp(20px, 2vw, 32px); font-size: var(--k-lid); line-height: 1.42; }
+.g6 .set > div > .g-ss { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 18px; font-weight: 600; color: var(--t); }
+.g-ss a { padding: 9px 0; } .g-ss a:hover { color: var(--akc); }
+
+/* 6. Проверка: три поля макета внутри общего призыва */
+.prizyv .p-verh { padding: clamp(48px, 5vw, 88px) 0 clamp(36px, 3.6vw, 60px); }
+.g5 { display: grid; gap: 14px; max-width: 520px; margin-top: 28px; }
+.g5 label { font-size: 17px; font-weight: 500; }
+.g5 input { height: 58px; margin-top: 6px; padding: 0 18px; font-size: 19px; }
+.g5 .kn { --kn: var(--la); --kn-t: var(--raw-night-950); --kn-h: var(--raw-night-950); --kn-ht: var(--raw-white); min-height: 64px; margin-top: 6px; font-size: 19px; }
+.p-tx .g5-p { margin-top: 14px; font-size: 16px; color: #E4DEFF; }
+.js .prizyv .knopki > [data-tg] { display: none; }   /* та же кнопка уже стоит под полями */
+html:not(.js) :is(.g5-p, .g-js, .g3 .ks-k) { display: none; } html:not(.js) .g3 .ks-s { margin-top: 0; }
+
+@media (max-width: 1000px) { .g-fo .kn { min-width: 0; padding: 0 16px; font-size: 16px; } .g-fo input { padding: 0 14px; font-size: 17px; } }
+@media (max-width: 759px) {
+  .krup, .g3 .krup { font-size: min(11.4vw, 54px); }
+  .g1 { min-height: calc(100svh - var(--shap)); padding: 10px var(--pole) calc(62px + min(72vw, 338px)); }   /* снизу место под город */
+  .g1 > * { width: 100%; }
+  .g1 h1 { font-size: min(11.6vw, 54px); }
+  .g1 .g-lid { min-height: 7em; margin-top: 14px; font-size: 17px; }
+  .g-fo { max-width: none; margin-top: 16px; }
+  .g-mel { margin-top: 4px; font-size: 15px; letter-spacing: -.01em; }
+  .g-mel a { font-size: 18px; }
+  .g2 .ver { grid-template-columns: 1fr; padding-top: 40px; }
+  .g2 .g-lid { min-height: 7em; }
+  .g2:is([data-s="1"], [data-s="2"]) .g-lid { min-height: 0; }   /* во время отсчёта заголовок и витрины видны вместе */
+  .g2 { min-height: calc(100svh - var(--shap)); --vu: clamp(300px, calc(100svh - 296px), 380px); }
+  .g2 .cif { position: absolute; right: 16px; bottom: calc(var(--vu) + 31px); font-size: 104px; pointer-events: none; }
+  .g2[data-s="3"] .cif { visibility: hidden; }
+  .g2 .ul { grid-template-columns: repeat(3, 1fr); height: var(--vu); }
+  .g2 .ma { grid-template-rows: 32% 1fr; }
+  .g3 .ks-k { height: 42svh; }
+  .g3 .ks-s > *, .g3 .ks-s > :first-child { width: auto; min-height: 70svh; padding: 34px var(--pole) 40px; }
+  .g3 .ks-s > :last-child { min-height: 56svh; }
+  .g3 .ce li { flex-wrap: wrap; gap: 2px 12px; }
+  .g4 .vits { grid-template-columns: minmax(0, 1fr); }
+  .g4 .vyv small { font-size: 15px; }
+}
+/* На телефоне город над формой: заполнил поля - кнопка сразу под ними */
+@media (max-width: 759px) { .prizyv .p-verh { flex-direction: column; padding: 0 0 32px; } .prizyv .p-verh > canvas { height: 88vw; margin: 0 0 24px; } }
+@media (max-width: 340px) { .g1 .g-lid { min-height: 8.5em; } .g-fo input { padding: 0 10px; font-size: 16px; } .g-fo .kn { padding: 0 12px; } .g-mel a { padding: 2px 0; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { #k3.zhdu::before, .g2 .zh, .g4 .zh, .g2 .ma { transition: none; } }
+@media (min-width: 760px) and (max-width: 900px) { .g3 .ce li { flex-wrap: wrap; gap: 2px 12px; } }

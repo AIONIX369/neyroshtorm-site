@@ -1,0 +1,104 @@
+/* /keysy/: улица. Каждая работа - дом своего цвета: этаж с окнами, вывеска, витрина под ставнями. Первый экран рисует keysy.js */
+.c-ns { --d: #5B3DF5; --dt: #fff; --dm: #E4DEFF; } .c-ob { --d: #FF5A70; --dt: #1B0A12; --dm: #3A0F1C; --o1: #D8405A; }
+.c-sr { --d: #FF8A4C; --dt: #0E2A5C; --dm: #0E2A5C; --o1: #0E2A5C; } .c-pr { --d: #D8D2C6; --dt: #23211D; --dm: #4A463D; --o1: #5C564A; } .c-ko { --d: #0B3D2E; --dt: #F4F2FA; --dm: #C9DDD3; }
+
+/* Список работ - ряд вывесок под сценой */
+.kg-r ul { display: grid; grid-template-columns: repeat(5, 1fr); }
+.kg-r a { display: flex; flex-direction: column; gap: 5px; height: 100%; padding: 16px 14px 18px clamp(14px, 1.6vw, 28px); background: var(--d); color: var(--dt); text-decoration: none; }
+.kg-r li:first-child a { padding-left: var(--pole); }
+.kg-r b { font-size: clamp(20px, 1.9vw, 34px); line-height: 1; letter-spacing: -.04em; }
+.kg-r span { font-size: var(--k-mel); line-height: 1.25; color: var(--dm); }
+.kg-r a:hover b, .kg-r a:focus-visible b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.kg-r a:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+#raboty-kv { touch-action: pan-y; }
+@media (min-width: 760px) { .kg h1 { font-size: clamp(44px, 5.9vw, 112px); line-height: .98; } .kg .otvet { margin-top: auto; } .kg-t { width: min(47vw, 900px); } }
+
+/* Знак: чертёж лежит прямо на лиловом листе */
+.rab-znak { padding-bottom: clamp(40px, 4vw, 72px); }
+.rab-znak > .set { align-items: center; }
+.rab-znak .r-tx { grid-column: 1 / 5; }
+.rab-znak .r-tx h2 { font-size: clamp(36px, 4.2vw, 72px); line-height: 1; letter-spacing: -.045em; }
+.rab-znak .status { margin: 14px 0 26px; font-weight: 500; }
+.rab-znak .r-kart { grid-column: 6 / -1; }
+.rab-znak .r-tx > p:not(.status) { color: var(--t2); max-width: 640px; }
+.rab-znak .r-tx > p + p { margin-top: 1em; }
+.rab-znak .r-tx .knopki { margin-top: 28px; }
+.rab-znak .r-tx p b { color: var(--t); }
+.r-kart img { width: 100%; }
+
+/* ---------- Дом ---------- */
+.dom-r { position: relative; background: var(--d); color: var(--dt); --t: var(--dt); --t2: var(--dt); --t3: var(--dm); --akc: var(--dt); --kn: var(--dt); --kn-t: var(--d); --kn-h: #F4F2FA; --kn-ht: #0C0A12; scroll-margin-top: -24px; }
+.et { height: clamp(58px, 6.4vw, 110px); background-size: var(--sh, 80px) 100%; background-image: linear-gradient(90deg, var(--o1) var(--ok, 34px), transparent 0); background-clip: content-box; background-origin: content-box; padding: clamp(18px, 1.9vw, 32px) var(--pole) 0; }
+.vy-r { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 28px; padding: clamp(14px, 1.6vw, 28px) var(--pole) clamp(18px, 1.9vw, 32px); }
+.vy-r h2 { font-size: clamp(56px, 10.4vw, 210px); line-height: .92; letter-spacing: -.055em; margin-left: -.04em; }
+.vy-r .status { font-weight: 500; font-size: var(--k-lid); line-height: 1.3; }
+.dom-r .okv { background: #17141F; }
+.dom-r video, .dom-r .okv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dom-r figcaption { margin-top: 12px; font-size: var(--k-mel); line-height: 1.4; color: var(--dm); }
+.dom-r .r-tx p { max-width: 34em; }
+.dom-r .r-tx p + p { margin-top: 1em; }
+.dom-r .r-tx .knopki { margin-top: 24px; }
+.kop { background: none; border: 0; padding: 4px 0; font: 500 1em/1.4 var(--font); color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer; }
+.kop[hidden] { display: none; }
+
+/* Образ: магазин одежды, широкая витрина под маркизой */
+.c-ob.dom-r { --sh: 58px; --ok: 24px; border-bottom: clamp(14px, 1.4vw, 24px) solid #D8405A; }
+.n-r { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--prom); padding: 0 var(--pole) clamp(28px, 2.8vw, 48px); align-items: end; }
+.n-r > figure { grid-column: 1 / 9; } .n-r > .r-tx { grid-column: 9 / -1; padding-bottom: 34px; }
+.mark { height: clamp(26px, 2.6vw, 44px); background: repeating-linear-gradient(90deg, #1B0A12 0 clamp(20px, 2.4vw, 40px), #F4F2FA 0 clamp(40px, 4.8vw, 80px)); margin: 0 calc(var(--prom) * -.5); }
+.c-ob .okv { aspect-ratio: 1280 / 730; }
+
+/* СтройРадар и Пространство стоят стена к стене, крыши на разной высоте */
+.ryad-r { display: grid; grid-template-columns: 7fr 5fr; align-items: end; background: var(--raw-night-950); padding-top: clamp(40px, 5vw, 90px); }
+.ryad-r > .dom-r { display: grid; grid-template-rows: auto auto auto 1fr; }
+.ryad-r .vy-r { flex-direction: column; justify-content: flex-start; }
+.ryad-r .vy-r h2 { font-size: clamp(50px, 6.4vw, 128px); }
+.ryad-r figure { padding: 0 var(--prom) 0 var(--pole); }
+.ryad-r .r-tx { padding: 22px var(--prom) clamp(30px, 3vw, 52px) var(--pole); }
+.c-sr.dom-r { --sh: 74px; --ok: 36px; } .c-sr .et { box-sizing: content-box; height: 120px; background-size: 74px 60px; background-image: linear-gradient(#FF8A4C 24px, transparent 0), linear-gradient(90deg, var(--o1) 36px, transparent 0); }
+.c-sr .okv { aspect-ratio: 1280 / 735; } .c-sr .okv video { object-position: 50% 100%; }
+.c-pr.dom-r { --sh: 100%; --ok: 100%; }
+.c-pr .et { background-image: linear-gradient(90deg, var(--o1) 47%, transparent 0 50%, var(--o1) 0 97%, transparent 0); }
+.ryad-r > .c-pr .vy-r, .ryad-r > .c-pr .et, .ryad-r > .c-pr .r-tx, .ryad-r > .c-pr figure { padding-left: clamp(18px, 2.4vw, 44px); padding-right: max(var(--prom), calc(var(--pole) * .7)); }
+.c-pr .vy-r h2 { font-size: clamp(44px, 5.3vw, 108px); font-weight: 500; }
+.c-pr .okv { aspect-ratio: 1280 / 800; }
+
+/* Коренной: фасад во всю улицу */
+.c-ko .vy-r { background: #FF8FA0; color: #07251C; padding-top: clamp(18px, 2vw, 36px); }
+.k-fas .okv { aspect-ratio: 3600 / 1350; }
+.k-niz { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--prom); padding: clamp(32px, 3.6vw, 64px) var(--pole) clamp(44px, 5vw, 90px); }
+.k-niz > .r-tx { grid-column: 1 / 6; } .k-niz > .kor-ryad { grid-column: 6 / -1; margin: 0 !important; column-gap: 8px; }
+.k-niz .mel { color: var(--dm); }
+
+/* Тротуар: прохожие идут мимо витрин */
+.trot { position: relative; z-index: 1; height: clamp(44px, 4.4vw, 76px); background: #211D2C; border-top: 4px solid #4A4459; overflow-x: clip; }
+.trot > i { position: absolute; left: 0; bottom: 16px; width: 17px; height: 40px; background: var(--c); border-radius: 9px 9px 0 0; animation: idet 50s linear infinite; }
+.trot > i::before { content: ""; position: absolute; left: 1px; top: -17px; width: 15px; height: 15px; border-radius: 50%; background: inherit; }
+.trot > i:nth-child(even) { bottom: 6px; }
+@keyframes idet { from { transform: translateX(-30px); } to { transform: translateX(calc(100vw + 30px)); } }
+@media (prefers-reduced-motion: reduce) { .trot > i { animation: none; transform: translateX(calc(var(--x) * 1vw)); } }
+@media (prefers-reduced-motion: reduce) { .kv-js .zh { display: none; } }   /* без движения витрины открыты сразу */
+
+@media (max-width: 959px) {
+  .rab-znak .r-tx, .rab-znak .r-kart { grid-column: 1 / -1; }
+  .rab-znak .r-kart { margin-top: 28px; }
+  .n-r > figure, .n-r > .r-tx, .k-niz > .r-tx, .k-niz > .kor-ryad { grid-column: 1 / -1; }
+  .n-r > .r-tx { margin-top: 24px; padding-bottom: 0; } .k-niz > .kor-ryad { margin-top: 28px !important; }
+  .ryad-r { grid-template-columns: 1fr; }
+  .ryad-r figure, .ryad-r .r-tx, .ryad-r > .c-pr .vy-r, .ryad-r > .c-pr .et, .ryad-r > .c-pr .r-tx, .ryad-r > .c-pr figure { padding-left: var(--pole); padding-right: var(--pole); }
+  .kg-r ul { grid-template-columns: repeat(6, 1fr); } .kg-r li { grid-column: span 2; } .kg-r li:nth-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 759px) {
+  .c-sr .et { height: 60px; }
+  .kg-r { order: 5; }
+  .kg-r ul { grid-template-columns: 1fr; } .kg-r li, .kg-r li:nth-child(-n+2) { grid-column: auto; }
+  .kg-r a, .kg-r li:first-child a { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 14px; padding: 15px var(--pole); }
+  .kg-r b { font-size: 24px; } .kg-r span { text-align: right; }
+  .kg.temno > canvas { height: 108vw; }
+  .vy-r h2 { font-size: min(21vw, 110px); } .ryad-r .vy-r h2 { font-size: min(15.8vw, 90px); } .ryad-r .c-pr .vy-r h2 { font-size: min(13.6vw, 80px); } .c-ko .vy-r h2 { font-size: min(18vw, 100px); }
+  .c-ob .okv { margin: 0 calc(var(--pole) * -1); aspect-ratio: 1280 / 800; } .mark { margin: 0 calc(var(--pole) * -1); }
+  /* в кадре дом и телефон, крупно */
+  .c-sr .okv { aspect-ratio: 5 / 4; } .c-sr .okv > video { position: absolute; max-width: none; width: 228.6%; height: auto; left: -112.9%; top: -42.9%; }
+  .c-pr .okv { aspect-ratio: 1 / 1; }
+  .k-fas .okv { aspect-ratio: 5 / 4; }
+}

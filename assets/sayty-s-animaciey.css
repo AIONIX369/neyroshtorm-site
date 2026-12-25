@@ -1,0 +1,132 @@
+/* Страница /uslugi/sayty-s-animaciey/. Общие компоненты - site.css */
+
+/* Прогулка по квартире: окно стоит, пока страница едет. Без скрипта - один кадр обычной высоты */
+.progulka { position: relative; background: var(--raw-night-950); }
+.pg-okno { position: relative; height: calc(100svh - var(--shap)); min-height: 440px; max-height: 1100px; overflow: clip; }
+.progulka.zhivaya { height: 330vh; }
+.progulka.zhivaya .pg-okno { position: sticky; top: var(--shap); max-height: none; }
+.pg-okno > img, .pg-okno > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pg-tx { position: absolute; left: 0; bottom: 0; width: min(100%, 760px); padding: clamp(22px, 2.4vw, 40px) clamp(28px, 4vw, 64px) clamp(24px, 2.6vw, 44px) var(--pole); background: var(--raw-night-950); color: var(--raw-white); }
+.pg-st { font-size: var(--k-mel); color: var(--raw-fog); margin-bottom: 10px; }
+.pg-k { display: none; }
+.zhivaya .pg-k { display: flex; gap: 22px; margin-top: 16px; font-size: var(--k-mel); font-weight: 500; }
+.pg-k li { padding-top: 8px; border-top: 2px solid transparent; color: var(--raw-fog); }
+.pg-k .tut { color: var(--raw-white); border-color: var(--raw-violet-500); }
+.pg-kr { font: var(--ves) clamp(28px, 3.4vw, 58px)/1.04 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+
+/* ---------- Первый экран: живой дом, его можно повернуть рукой ---------- */
+.zhivoy > canvas { cursor: grab; touch-action: pan-y; }
+.zhivoy > canvas.tyanut { cursor: grabbing; }
+.zhivoy .kg-m { margin-top: auto; padding-top: 24px; font-size: var(--k-tx); }
+@media (min-width: 760px) { .zhivoy .otvet { max-width: 24.5em; } }
+.zhivoy .kg-c { grid-template-columns: 1fr 1fr; }
+.zhivoy .kg-c .mel { flex-basis: 100%; text-align: right; font-size: var(--k-mel); font-weight: 400; letter-spacing: 0; color: var(--raw-fog); }
+@media (min-width: 760px) and (max-width: 1100px) { .zhivoy .kg-c > div { flex-wrap: nowrap; } .zhivoy .kg-c .mel { flex-basis: auto; text-align: left; }   /* срок стоит под своей ценой */
+  .zhivoy .otvet { max-width: 22em; } .zhivoy .kg-m { max-width: 17em; } .nochyu .ks-s .komu { max-width: 20em; } }   /* текст не заходит на соседний дом */
+@media (prefers-reduced-motion: reduce) { .zhivoy .kg-m { visibility: hidden; } }
+
+/* ---------- Работы: дома на одной улице, экран стоит в витрине ---------- */
+.set > * + .ulica { margin-top: clamp(32px, 4vw, 64px); }
+.ulica { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.fr { display: grid; grid-template-rows: subgrid; grid-row: span 2; grid-column: span 7; }
+.fr + .fr { grid-column: span 5; }
+.zapis { position: relative; margin: 0; align-self: end; }
+.vyv h3 { font: inherit; letter-spacing: inherit; }
+.vyv h3 a { text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.fr + .fr .vyv { min-height: clamp(56px, 5vw, 88px); font-size: clamp(26px, 2.4vw, 44px); }
+.okv video { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.fr > div { border-top: 6px solid var(--raw-night-900); padding: 20px clamp(20px, 3vw, 56px) clamp(36px, 4vw, 64px) 0; }
+.ulica p { color: var(--t2); max-width: 36em; }
+.fr-tx { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+.fr-tx > .vyv { grid-column: span 7; }
+.fr-tx > p { grid-column: span 5; padding-left: clamp(20px, 2.4vw, 44px); }
+.z-kn { position: absolute; z-index: 1; left: 0; bottom: 0; min-height: 54px; padding: 0 28px; border: 0; background: var(--raw-violet-600); color: #fff; font: 600 17px var(--font); cursor: pointer; }
+.z-kn:hover { background: var(--raw-white); color: var(--raw-night-900); }
+
+/* ---------- Четыре приёма на одном доме, ночью ---------- */
+.nochyu, .nochyu .ks-k, .nochyu .ks-e { background: var(--raw-night-950); color: var(--raw-white); }
+.nochyu .komu { color: var(--raw-fog); font-size: var(--k-tx); }
+.nochyu .kv-cv { width: min(100%, 300px); height: 60px; grid-auto-columns: 1fr; margin-top: 18px; }
+.nochyu .ks-e { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 5vw, 96px); }
+.nochyu .ks-e p { border-color: #4a4459; margin-top: 0; font-size: var(--k-tx); line-height: 1.5; color: var(--raw-fog); }
+.nochyu .ks-e p:first-child { color: var(--raw-white); }
+@media (min-width: 760px) { .nochyu h2, .nochyu h3 { max-width: 8.6em; } .nochyu h2 { font-size: clamp(36px, 4.9vw, 96px); } .nochyu .ks-s p { max-width: 24em; } }
+
+/* Два формата рядом: схема страницы, где закрашена живая часть */
+.set > .formaty { margin: clamp(32px, 4vw, 64px) 0 clamp(36px, 4vw, 64px); }
+.formaty { display: grid; grid-template-columns: 1fr 1fr; }
+.fm { background: var(--pl); padding: clamp(24px, 3.4vw, 56px); display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: clamp(20px, 2.6vw, 44px); align-content: start; }
+.fm:first-child { padding-left: clamp(28px, 4.6vw, 80px); padding-top: clamp(36px, 4.6vw, 80px); }
+.fm:last-child { background: var(--raw-night-950); padding-top: clamp(36px, 4.6vw, 80px); padding-bottom: clamp(40px, 5vw, 88px); }
+.fm > * { grid-column: 2; }
+.fm h3 { font-size: clamp(24px, 2vw, 34px); line-height: 1.1; margin-bottom: 12px; }
+.fm-c { font: var(--ves) clamp(28px, 2.9vw, 50px)/1.08 var(--font-display); letter-spacing: -.04em; margin-bottom: clamp(20px, 2.2vw, 36px); }
+.fm-c small { display: block; font: 400 var(--k-tx)/1.4 var(--font); letter-spacing: 0; color: var(--t2); margin-top: 6px; }
+.fm dl > div { padding: 13px 0; border-top: 1px solid var(--lin); }
+.fm dt { font-size: var(--k-mel); color: var(--t3); }
+.fm dd { color: #fff; }
+.shema { grid-column: 1 !important; grid-row: 1 / span 3; display: grid; gap: 4px; align-self: start; padding-top: 6px; }
+.shema i { height: 52px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.shema i.s { background: #fff; box-shadow: none; }
+/* живые этажи двигаются, обычные стоят */
+@media (prefers-reduced-motion: no-preference) { .shema i.s { animation: etazh 4.8s cubic-bezier(.65, 0, .35, 1) infinite; } .shema i.s:nth-child(2) { animation-delay: .18s; } .shema i.s:nth-child(3) { animation-delay: .36s; } .shema i.s:nth-child(4) { animation-delay: .54s; } }
+@keyframes etazh { 0%, 30%, 88%, 100% { transform: none; } 48%, 70% { transform: translateX(16px); } }
+
+/* Три порога скорости крупными цифрами */
+.set > .porogi { margin: clamp(20px, 2vw, 32px) 0 clamp(28px, 3vw, 48px); }
+.porogi { display: grid; grid-template-columns: 5fr 4fr 3fr; column-gap: var(--prom); border-top: 2px solid var(--t); }
+.porogi li { padding-top: 18px; color: var(--t2); }
+.porogi b { display: block; font: var(--ves) clamp(56px, 9vw, 156px)/1 var(--font-display); letter-spacing: -.055em; color: var(--t); white-space: nowrap; margin-bottom: 10px; }
+.porogi span { display: block; max-width: 17em; }
+
+.shagi b { display: block; font-size: var(--k-h3); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 6px; color: var(--t); }
+.shagi.krup > li { padding: 24px 0 28px; }
+
+@media (max-width: 960px) {
+  .fm { grid-template-columns: 56px minmax(0, 1fr); }
+  .shema i { height: 32px; }
+}
+@media (max-width: 760px) {
+  .progulka.zhivaya { height: 260vh; }
+  .pg-okno { min-height: 0; }
+  .z-kn { min-height: 48px; padding: 0 20px; font-size: 16px; }
+  .ulica, .fr, .fr-tx { display: block; }
+  .fr + .fr { margin-top: 8px; }
+  .vyv, .fr + .fr .vyv { min-height: 60px; font-size: 27px; }
+  .vyv small { font-size: 14px; max-width: 10em; }
+  .fr > div { padding: 16px 0 32px; }
+  .fr-tx > p { padding: 16px 0 0; }
+  .zhivoy .kg-c, .nochyu .ks-e { grid-template-columns: 1fr; }
+  .zhivoy .kg-m { margin-top: 0; padding-top: 10px; }
+  .zhivoy .kg-c .mel { text-align: left; }
+  .nochyu .ks-k { border-color: #2E293C; }
+  .nochyu .ks-e p + p { margin-top: 24px; }
+  .formaty, .porogi { grid-template-columns: 1fr; }
+  .fm { grid-template-columns: 1fr; }
+  .fm > *, .shema { grid-column: 1 !important; grid-row: auto; }
+  .shema { width: 60px; margin-bottom: 22px; gap: 4px; }
+  .shema i { height: 18px; }
+  .fm:first-child { padding-left: 34px; }
+  .porogi li { display: grid; grid-template-columns: 158px 1fr; gap: 0 16px; align-items: center; padding: 16px 0; }
+  .porogi li + li { border-top: 1px solid var(--lin); }
+  .porogi b { margin: 0; }
+}
+
+/* Состав премиум-сайта и цели Метрики */
+.sost { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--prom) * 2); margin-top: clamp(28px, 3.4vw, 56px); }
+.sost h3 { padding-bottom: 18px; border-bottom: 2px solid var(--t); }
+.sost > div:last-child h3 { border-color: var(--la); }
+.sost li { padding: 16px 0; border-bottom: 1px solid var(--lin); color: var(--t2); }
+.sost b { display: block; color: var(--t); margin-bottom: 2px; }
+.set > .celi-h { margin-top: clamp(48px, 6vw, 104px); font-size: clamp(26px, 2.5vw, 44px); line-height: 1.1; letter-spacing: -.03em; }
+.celi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px var(--prom); margin: clamp(24px, 3vw, 48px) 0 clamp(24px, 2.6vw, 40px); }
+.celi svg { width: 100%; font-family: var(--font); }
+.celi h4 { margin-top: 16px; font-size: var(--k-h3); line-height: 1.2; letter-spacing: -.02em; }
+.celi p { margin-top: 6px; color: var(--t2); }
+@media (max-width: 1100px) { .celi { gap: 24px 14px; } .celi h4 { font-size: 17px; } }
+@media (max-width: 760px) {
+  .sost { grid-template-columns: 1fr; gap: 36px; }
+  .celi { grid-template-columns: 1fr; gap: 0; }
+  .celi > li { display: grid; grid-template-columns: 124px 1fr; grid-template-rows: auto 1fr; column-gap: 18px; padding: 14px 0; border-top: 1px solid var(--lin); }
+  .celi svg { grid-row: 1 / span 2; } .celi h4 { margin-top: 0; }
+}

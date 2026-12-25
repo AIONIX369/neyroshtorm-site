@@ -1,0 +1,17 @@
+/* Страница 404: пустой участок в квартале. Первый экран - .kg из kvartal.css */
+.net404 h1 { font-size: clamp(43px, 5vw, 96px); max-width: 6.4em; }
+.net404 .otvet { max-width: 23em; }
+.kuda { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--raw-night-950); color: var(--raw-white); }
+.kuda a { padding: 22px var(--prom) 24px clamp(18px, 2vw, 36px); font-weight: 600; font-size: clamp(20px, 1.6vw, 28px); line-height: 1.2; letter-spacing: -.025em; text-decoration: none; transition: background-color .25s; }
+.kuda a:first-child { padding-left: var(--pole); }
+.kuda a + a { border-left: 1px solid #2E293C; }
+.kuda a:hover { background: var(--raw-violet-600); }
+.kuda a:focus-visible { outline: 3px solid var(--la); outline-offset: -3px; }
+@media (min-width: 760px) and (max-width: 1100px) { .net404 .otvet { max-width: 18em; } }   /* линия маршрута не доходит до текста */
+@media (max-width: 759px) {
+  .net404 h1 { font-size: min(11.6vw, 54px); }
+  .kuda { order: 5; grid-template-columns: 1fr 1fr; }
+  .kuda a, .kuda a:first-child { padding: 18px var(--pole); }
+  .kuda a:nth-child(3) { border-left: 0; }
+  .kuda a:nth-child(n + 3) { border-top: 1px solid #2E293C; }
+}

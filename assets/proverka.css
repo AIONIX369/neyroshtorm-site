@@ -1,0 +1,95 @@
+/* /proverka/: осмотр дома, лента «0 из 84» под первым экраном, пять проверок по шагам, образец листа */
+
+/* Первый экран: внизу вместо цен лежит образец. Чёрное поле: 84 запроса по 30 мест */
+.p-chasy a { white-space: nowrap; }
+.kg .kg-p { width: min(100%, 30vw, 460px); }
+.kg .kg-p input { box-shadow: inset 0 0 0 2px var(--raw-night-900); background: #fff; }
+.listok { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 23em); grid-template-rows: auto 1fr auto; column-gap: clamp(24px, 3vw, 56px); align-items: center; padding: 20px var(--pole) 22px; text-decoration: none; }
+.listok .l-p { grid-column: 1; font-size: var(--k-mel); color: var(--t2); }
+.listok .l-ch { grid-column: 1; grid-row: 2 / 4; font: var(--ves) clamp(56px, 5.4vw, 92px)/.9 var(--font-display); letter-spacing: -.05em; margin-left: -.04em; white-space: nowrap; }
+.listok .l-ch i { font-style: normal; font-weight: 500; font-size: .38em; color: var(--raw-violet-300); letter-spacing: -.03em; margin: 0 -.1em 0 -.05em; }
+.l-pole { grid-column: 2; grid-row: 1 / -1; display: block; width: 100%; height: 104px; }
+.l-pole path { fill: none; stroke: #B9B4C8; stroke-width: 1; stroke-dasharray: 1.25 .6591; }
+.listok .l-t { grid-column: 3; grid-row: 1 / 3; align-self: end; font-size: 16px; line-height: 1.4; color: var(--t2); }
+.listok .l-s { grid-column: 3; grid-row: 3; margin-top: 6px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.listok:hover .l-s { text-decoration-color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  /* проверяем место за местом: тридцать строк одна за другой */
+  .l-pole { animation: mesta 2.4s .5s steps(30, end) both; }
+  .listok .l-t { animation: itog .5s 2.7s both; }
+  @keyframes mesta { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @keyframes itog { from { opacity: 0; } }
+}
+
+/* Пять проверок по шагам, дом стоит в лиловом квартале */
+.p-ks { background: var(--raw-violet-600); }
+.p-ks .ks-s > * { min-height: 66svh; }
+.p-ks .ks-s > :last-child { min-height: 84svh; }   /* дом стоит на месте, пока читают про лист */
+.p-ks h3 { font-size: clamp(30px, 3.2vw, 60px); }
+.p-ks dl { margin-top: 24px; max-width: 560px; }
+.p-ks dl > div { display: grid; grid-template-columns: 6em 1fr; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--lin); }
+.p-ks dt { font-weight: 600; }
+.p-ks dd { color: var(--t2); }
+.p-ks .knopki { margin-top: 18px; }
+.p-ks .ks-s > [id] { scroll-margin-top: calc(var(--shap) + 12svh); }
+
+/* Чего не просим */
+.p-tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 calc(var(--prom) * 2); margin-top: clamp(28px, 3vw, 48px); }
+.p-tri > li { padding: 18px 0; border-top: 1px solid var(--lin); color: var(--t2); }
+.p-tri b { display: block; margin-bottom: 4px; color: var(--t); }
+
+/* Лист лежит на ночи, цифры на полях повторяют список над ним */
+.obraz { margin-top: clamp(32px, 3.6vw, 60px); }
+.obraz figure { position: relative; }
+.o-list { display: block; }
+.o-list img { width: 100%; height: auto; }
+.o-kn { display: none; }
+.obraz figcaption { margin-top: 14px; font-size: var(--k-mel); line-height: 1.45; color: var(--t3); max-width: 64ch; }
+.obraz i { position: absolute; right: 100%; margin-right: clamp(10px, 1.3vw, 22px); font: var(--ves) clamp(24px, 2.4vw, 40px)/1 var(--font-display); color: var(--akc); }
+.obraz i:nth-of-type(1) { top: calc((100vw - 2 * var(--pole)) * .19); }
+.obraz i:nth-of-type(2) { top: calc((100vw - 2 * var(--pole)) * .645); }
+.obraz i:nth-of-type(3) { top: calc((100vw - 2 * var(--pole)) * 1.055); }
+.obraz i:nth-of-type(4) { top: calc((100vw - 2 * var(--pole)) * 1.265); }
+
+.kop { background: none; border: 0; padding: 4px 0; font: 500 1em/1.4 var(--font); color: var(--t); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer; }
+
+@media (max-width: 960px) {
+  .obraz i { display: none; }
+  .obraz figcaption { font-size: 17px; }
+}
+@media (max-width: 700px) {
+  /* на телефоне лист длиной в четыре экрана, поэтому сначала видна его верхняя часть */
+  .obraz { margin-left: calc(var(--pole) * -1); margin-right: calc(var(--pole) * -1); }
+  .o-list { max-height: 250vw; overflow: hidden; }
+  .obraz input:checked ~ figure .o-list { max-height: none; }
+  .o-kn { display: grid; place-items: center; min-height: 56px; margin: var(--shch) var(--pole) 0; background: var(--kn); color: var(--kn-t); font-weight: 500; cursor: pointer; }
+  .obraz input:focus-visible ~ figure .o-kn { outline: 3px solid var(--akc); outline-offset: 4px; }
+  .o-kn span + span, .obraz input:checked ~ figure .o-kn span:first-child { display: none; }
+  .obraz input:checked ~ figure .o-kn span + span { display: inline; }
+  .obraz figcaption { padding: 0 var(--pole); }
+}
+@media (min-width: 701px) { .obraz > input { display: none; } }
+
+@media (max-width: 1100px) and (min-width: 760px) {
+  .kg .kg-p { width: min(100%, 380px, 44vw - var(--pole)); }   /* рядом висят бирки */
+  .p-ks dl > div { grid-template-columns: 1fr; }
+  .listok { grid-template-columns: auto minmax(0, 1fr); }
+  .l-pole { display: none; }
+  .listok .l-t, .listok .l-s { grid-column: 2; }
+}
+@media (max-width: 759px) {
+  /* сначала поле, потом кнопки, под ними дом */
+  .kg .kg-p { width: auto; order: 0; margin-top: 20px; }
+  .kg .kg-m:not(.p-chasy) { order: 0; margin-bottom: 0; }
+  .kg .p-chasy { margin-top: 14px; }
+  .listok { order: 5; grid-template-columns: 1fr; grid-template-rows: none; gap: 14px; padding: 24px var(--pole) 28px; }
+  .listok > * { grid-column: 1 !important; grid-row: auto !important; }
+  .listok .l-ch { font-size: 96px; }
+  .l-pole { height: 120px; }
+  .p-ks .ks-k { background: var(--raw-violet-600); }
+  .p-ks .ks-s > *, .p-ks .ks-s > :last-child { min-height: 50svh; }
+  .p-ks h3 { font-size: 32px; }
+  .p-ks .kn { width: 100%; }
+  .p-ks .ks-s > [id] { scroll-margin-top: calc(46svh - 24px); }   /* шапка уже учтена в scroll-padding */
+  .p-tri { grid-template-columns: 1fr; }
+}

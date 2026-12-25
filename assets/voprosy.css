@@ -1,0 +1,35 @@
+/* /voprosy/: полоса разделов на первом экране и линейка сроков. Сцена - voprosy.js */
+.kg h1 { max-width: 8.6em; }
+.v-p { margin-top: 14px; max-width: 34em; font-size: clamp(17px, 1.22vw, 19px); line-height: 1.45; color: #E4DEFF; }
+.kg-c.oglav { grid-template-columns: repeat(4, 1fr); }
+.oglav a { padding: 18px clamp(14px, 1.6vw, 28px) 20px; display: grid; gap: 2px; text-decoration: none; color: var(--raw-white); border-left: 1px solid #2E293C; }
+.oglav a:first-child { border-left: 0; padding-left: var(--pole); }
+.oglav b { font: 600 clamp(20px, 1.75vw, 30px)/1.15 var(--font-display); letter-spacing: -.03em; }
+.oglav span { font-size: var(--k-mel); color: var(--raw-fog); }
+.oglav a:hover { background: var(--raw-night-800); } .oglav a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.oglav a:focus-visible { outline: 3px solid var(--la); outline-offset: -3px; }
+
+/* Один рабочий день - один шаг в --sh, полоски в общем масштабе */
+.lineyka { margin-bottom: clamp(44px, 5vw, 84px); }
+.lineyka figcaption { font-size: var(--k-mel); color: var(--t3); margin-bottom: 14px; }
+.lineyka li { display: grid; grid-template-columns: calc((100% - 11 * var(--prom)) / 12 * 4 + 3 * var(--prom)) minmax(0, 1fr); gap: 6px var(--prom); align-items: center; padding: 6px 0; }
+.lineyka li > span { color: var(--t2); max-width: 21em; }
+.lineyka i { display: flex; align-items: flex-start; font-style: normal; height: clamp(68px, 5.6vw, 96px); padding-top: clamp(9px, .8vw, 14px); width: calc(var(--d) * 10%); padding-left: clamp(14px, 1.6vw, 26px);
+  --fon: var(--raw-white); background: linear-gradient(var(--fon), var(--fon)) 100% 100% / 4px 34% no-repeat, repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--d) - 2px), var(--raw-night-950) 0 calc(100% / var(--d))) 0 100% / 100% 32% no-repeat var(--fon); color: var(--raw-night-900); }
+.lineyka li.my i { --fon: var(--raw-violet-600); color: #fff; }
+.lineyka b { font: var(--ves) clamp(30px, 3.4vw, 56px)/1 var(--font-display); letter-spacing: -.045em; }
+.vopr details { scroll-margin-top: calc(var(--shap) + 16px); }
+.vopr .nomera { margin: 14px 50px 14px 0; padding: 0; }
+@media (max-width: 960px) {
+  .lineyka li { grid-template-columns: 1fr; padding: 10px 0; }
+  .lineyka figcaption, .oglav span { font-size: 17px; }
+  .lineyka li > span { max-width: none; }
+}
+
+@media (max-width: 759px) {
+  .kg .otvet { order: 0; } .kg .v-p { order: 1; margin-top: 12px; } .kg .knopki { order: 2; }
+  .kg > canvas { order: 3; height: 96vw; }
+  .kg-c.oglav { grid-template-columns: 1fr 1fr; }
+  .oglav a, .oglav a:first-child { padding: 14px var(--pole) 16px; border-left: 0; } .oglav a:nth-child(even) { padding-left: 16px; border-left: 1px solid #2E293C; } .oglav a:nth-child(n+3) { border-top: 1px solid #2E293C; }
+  .oglav b { font-size: 21px; }
+}

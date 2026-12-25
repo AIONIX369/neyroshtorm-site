@@ -1,0 +1,55 @@
+/* /kontakty/: дом студии, полоса со способами связи, сутки окнами, заготовка сообщения */
+.kg h1 { max-width: 8.4em; }
+.g-stat { margin-top: 18px; font-weight: 600; font-size: var(--k-lid); line-height: 1.35; }
+.kg.den .kn.vtor { --kn-t: #fff; box-shadow: none; background: var(--kn); color: #fff; } .kg.den .kn.vtor:hover { background: var(--kn-h); }
+.kg.temno .kn.vtor { background: var(--raw-white); color: var(--raw-night-900); box-shadow: none; } .kg.temno .kn.vtor:hover { background: var(--raw-violet-500); color: #fff; }
+.sposoby > div { align-content: start; }
+.sposoby dd a { text-decoration: none; } .sposoby dd a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.kg-c.sposoby dd.mel { flex: 1 0 100%; font: 400 var(--k-mel)/1.4 var(--font); letter-spacing: 0; white-space: normal; color: var(--raw-fog); } .kg.temno .sposoby dd.mel { color: #E4DEFF; }
+.kop { background: none; border: 0; padding: 4px 0; font: 500 1em/1.4 var(--font); color: var(--t); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer; }
+.sposoby .kop { color: #fff; padding: 0; } .kop:hover { text-decoration-color: transparent; }
+
+/* Сутки: три этажа по 24 окна. Горит то, что доступно в этот час. Отметку времени ставит svyaz.js */
+.sutki { margin-bottom: clamp(32px, 3.4vw, 60px); }
+.sutki figcaption { display: flex; justify-content: space-between; gap: 16px; font-size: var(--k-lid); color: var(--raw-fog); margin-bottom: 18px; }
+.s-chas { color: var(--raw-bloom); font-weight: 600; text-align: right; }
+.s-pole { --nazv: clamp(230px, 22vw, 360px); position: relative; background: var(--raw-night-800); border-top: 10px solid #2E293C; }
+.s-ryad { display: grid; grid-template-columns: var(--nazv) minmax(0, 1fr); align-items: center; }
+.s-ryad + .s-ryad { border-top: 1px solid #2E293C; }
+.s-ryad > p { padding: 0 20px 0 clamp(18px, 2vw, 32px); font: 600 clamp(24px, 2.2vw, 38px)/1.05 var(--font-display); letter-spacing: -.035em; }
+.s-ryad > p small { display: block; margin-top: 6px; font: 400 17px/1.3 var(--font); letter-spacing: 0; color: var(--raw-fog); }
+.s-ryad > div { --o: #2A2538; position: relative; height: clamp(72px, 6.6vw, 118px); background: linear-gradient(90deg, transparent 17%, var(--o) 17% 83%, transparent 83%) 0 50% / calc(100% / 24) 56% repeat-x; }
+.s-ryad i { position: absolute; inset: 0 auto 0 calc(var(--a) / 24 * 100%); width: calc((var(--b) - var(--a)) / 24 * 100%); background: linear-gradient(90deg, transparent 17%, var(--o) 17% 83%, transparent 83%) 0 50% / calc(100% / (var(--b) - var(--a))) 56% repeat-x; }
+.s-osi { padding: 12px 0 14px var(--nazv); border-top: 1px solid #2E293C; font-size: 17px; color: var(--raw-fog); }
+.s-osi > div { position: relative; height: 1.4em; }
+.s-osi span { position: absolute; left: calc(var(--a) / 24 * 100%); transform: translateX(-50%); }
+.s-osi span:first-child { transform: translateX(4px); } .s-osi span:last-child { transform: translateX(calc(-100% - 8px)); }
+.s-sh { display: none; position: absolute; top: 0; bottom: 44px; left: var(--nazv); right: 0; pointer-events: none; }
+.sutki.idet .s-sh { display: block; } .sutki.vyhodnoy .s-sh { display: none; }   /* в выходной отметки «сейчас» нет: шкала описывает будний день */
+.s-sh b { position: absolute; top: 0; bottom: 0; left: calc(var(--sh) * 1%); width: 4px; margin-left: -2px; background: var(--raw-bloom); }
+@media (prefers-reduced-motion: no-preference) { .sutki.idet .s-sh b { animation: vremya 1.4s .2s var(--ease) both; } @keyframes vremya { from { left: 0; } } }
+
+/* Заготовка: тот же текст, что уходит в Telegram и в письмо */
+.zagot { padding: clamp(24px, 3vw, 48px); margin-top: clamp(24px, 2.5vw, 40px); max-width: 760px; }
+.zagot > p { font-size: var(--k-lid); line-height: 1.6; }
+.zagot .knopki { margin-top: clamp(20px, 2vw, 30px); }
+.set > .zagot + p { margin-top: clamp(24px, 2.4vw, 36px); }
+.ploshch a { white-space: nowrap; }
+
+@media (max-width: 960px) { .s-osi span:last-child { display: none; } }
+@media (max-width: 1240px) and (min-width: 760px) { .sposoby dd:not(.mel) { flex: 1 0 100%; } }
+@media (min-width: 760px) and (max-width: 1100px), (max-width: 340px) { .kg-c.sposoby > div { flex-wrap: nowrap; } .kg-c.sposoby dd.mel, .sposoby dd:not(.mel) { flex: none; } }   /* здесь ячейка стоит столбиком */
+@media (max-width: 759px) {
+  .kg .otvet { order: 0; } .kg .g-stat { order: 1; font-size: 18px; margin-top: 16px; }
+  .kg-c.sposoby dd.mel { font-size: 17px; } .sposoby .kop { padding: 6px 0; }
+  .sutki { margin-left: calc(var(--pole) * -1); margin-right: calc(var(--pole) * -1); }
+  .sutki figcaption { padding: 0 var(--pole); font-size: 17px; }
+  .s-pole { --nazv: 0px; padding: 0; }
+  .s-ryad { grid-template-columns: 1fr; padding: 12px 0 2px; }
+  .s-ryad > p { padding: 0 var(--pole); font-size: 24px; }
+  .s-ryad > div { height: 54px; margin: 0 14px; background-size: calc(100% / 24) 38px; } .s-ryad i { background-size: calc(100% / (var(--b) - var(--a))) 38px; }
+  .s-osi { padding: 10px 14px 12px; } .s-osi span:last-child { display: none; }
+  /* названия строк стоят над окнами, поэтому отметка «сейчас» своя в каждой полосе и слов не касается */
+  .sutki.idet .s-sh { display: none; }
+  .sutki.idet:not(.vyhodnoy) .s-ryad > div::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--sh) * 1%); width: 3px; margin-left: -1.5px; background: var(--raw-bloom); }
+}

@@ -51,6 +51,7 @@ a{color:inherit;text-decoration:none}
 .links{display:flex;gap:28px;mix-blend-mode:difference;color:#fff}
 .links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .links a:hover{opacity:1}
+.nav.svet .brand,.nav.svet .links{mix-blend-mode:normal;color:var(--ink)} .nav.svet .brand i{border-color:currentColor}
 .cta{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;background:var(--bone);color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:11px 16px;border-radius:2px}
 .cta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px rgba(14,13,12,.25)}
 a:focus-visible,button:focus-visible{outline:1.5px solid var(--lime);outline-offset:4px}
@@ -219,7 +220,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--lime);outline-off
   <div class="ld-meta lbl"><span>Ремонт и дизайн · Москва</span><span id="pct">0</span></div>
 </div>
 
-<a class="back" href="/keysy/">← Кейсы Нейрошторма</a>
+<a class="back" href="/keysy/">← Работы Нейрошторма</a>
 <header class="nav">
   <a class="brand" href="#hero" aria-label="Пространство, в начало"><i aria-hidden="true">ПРО<br>СТР<br>АНС<br>ТВО</i><b>ПРОСТРАНСТВО</b></a>
   <nav class="links" aria-label="Разделы"><a href="#case">Проекты</a><a href="#process">Как работаем</a><a href="#founders">Основатели</a><a href="#terms">Условия</a><a href="#contacts">Контакты</a></nav>
@@ -321,7 +322,7 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--lime);outline-off
         <div class="f-body">
           <span class="lbl">Сооснователь</span>
           <h3><span>Роман</span></h3>
-          <blockquote>«Красивый проект на бумаге ничего не стоит, если в жизни квартира другая. Сдаём, когда она совпадает с визуализацией.»</blockquote>
+          <blockquote>Здесь будет цитата основателя</blockquote>
         </div>
       </article>
       <article class="f" tabindex="0" style="--bg:url('koncept/img/s-13-2.webp')">
@@ -329,11 +330,11 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--lime);outline-off
         <div class="f-body">
           <span class="lbl">Сооснователь</span>
           <h3><span>Глеб</span></h3>
-          <blockquote>«Смета и сроки - это обещание. Поэтому каждый этап у нас закрывается актом и фотографиями.»</blockquote>
+          <blockquote>Здесь будет цитата основателя</blockquote>
         </div>
       </article>
     </div>
-    <p class="f-note">Портреты и цитаты - пример. Снимем вас на объекте и запишем цитаты вашими словами.</p>
+    <p class="f-note">Это концепт сайта: на месте портретов и цитат стоят заглушки.</p>
   </section>
 
   <section class="stone" id="terms" aria-labelledby="t-h">
@@ -357,11 +358,11 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--lime);outline-off
       <span>mail@example.com</span>
       <span>Примерная улица, 1, Москва</span>
       <a class="cta" href="#contacts" style="margin-top:14px">Обсудить проект</a>
-      <a href="/keysy/" style="margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,239,234,.8)">Концепт студии Нейрошторм · все кейсы →</a>
+      <a href="/keysy/" style="margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,239,234,.8)">Концепт студии Нейрошторм · все работы →</a>
     </div>
   </div>
   <div class="wordmark" id="wordmark" aria-label="Пространство"></div>
-  <div class="fine"><span>Концепт студии «Нейрошторм», 26.10.2026. Видео и фото с текущего сайта prostranstvo.one, имена, адрес, телефон, почта, тексты и цифры - пример.</span><span>На боевом сайте первый экран - 3D-сцена</span></div>
+  <div class="fine"><span>Концепт студии «Нейрошторм», 26.10.2026. Видео и фото с текущего сайта prostranstvo.one, имена, тексты, цифры, адрес, телефон и почта - пример.</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -567,6 +568,10 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--lime);outline-off
   else if (shot === "loader") { setProg(.62); }
   else { Promise.all([Promise.all(firstBatch.concat(stills)), minTime]).then(reveal); }
 })();
+</script>
+<script>
+/* над светлыми разделами меню тёмное */
+(function(){var n=document.querySelector('.nav'),l=document.querySelectorAll('#founders,#terms');if(!n||!l.length)return;function f(){var o=false;l.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=36&&r.bottom>36)o=true});n.classList.toggle('svet',o)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 </script>
 </body>
 </html>

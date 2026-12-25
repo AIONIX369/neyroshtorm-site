@@ -1,0 +1,64 @@
+/* Страница /uslugi/sayty/: сайт - первый этаж дома. Общие компоненты - site.css и kvartal.css, сцены рисует sayty.js */
+.set > h2.shir-z { grid-column: 1 / -1; }
+.ks h2 { font-size: clamp(36px, 4.5vw, 88px); }
+@media (min-width: 760px) { .ks h2, .ks h3 { max-width: 8.4em; } .ks p { max-width: 23.5em; } .kg .otvet { max-width: 26em; } }   /* текст не заходит на соседние дома */
+
+/* ---------- Работы: улица. Каждая - дом со своей вывеской, экран стоит в витрине, под домами один тротуар ---------- */
+.set > * + .ulica { margin-top: clamp(32px, 4vw, 72px); }
+.ulica { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.fr { display: grid; grid-template-rows: subgrid; grid-row: span 2; grid-column: span 7; }
+.fr:nth-child(4n + 2), .fr:nth-child(4n + 3) { grid-column: span 5; }
+.zapis { position: relative; margin: 0; align-self: end; }
+.vyv h3 { font: inherit; letter-spacing: inherit; }
+.fr:nth-child(4n + 2) .vyv, .fr:nth-child(4n + 3) .vyv { min-height: clamp(56px, 5vw, 88px); font-size: clamp(26px, 2.4vw, 44px); }
+.okv video, .okv img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.fr > div { border-top: 6px solid #3a3548; padding: 20px clamp(20px, 3vw, 56px) clamp(44px, 5vw, 88px) 0; }
+.fr > div p { color: var(--t2); max-width: 34em; }
+.fr > div p + p { margin-top: 12px; }
+.z-kn { position: absolute; z-index: 1; left: 0; bottom: 0; min-height: 52px; padding: 0 26px; border: 0; background: var(--raw-white); color: var(--raw-night-900); font: 600 16px var(--font); cursor: pointer; }
+.z-kn:hover { background: var(--raw-violet-600); color: #fff; }
+
+/* ---------- Три дома на одной улице ---------- */
+.set > * + .doma { margin-top: clamp(28px, 3.4vw, 60px); }
+.doma { gap: 0; }
+.doma > .razdel { border-top: 0; padding: 0; display: flex; flex-direction: column; }
+.doma svg { width: 100%; padding: 0 clamp(12px, 2vw, 36px); border-bottom: 6px solid var(--raw-night-900); }
+.doma > .razdel > h3 { margin: 24px 0 14px; padding-right: 24px; }
+.doma > .razdel > div { padding-right: clamp(16px, 2.6vw, 48px); }
+
+/* ---------- Одна страница, два читателя: слева вид, справа код, строка напротив строки ---------- */
+.set > .vidy { margin: clamp(32px, 4vw, 64px) 0 clamp(36px, 4vw, 64px); }
+.vidy > p { display: grid; grid-template-columns: 1.35fr 1fr; }
+.vidy > p > * { display: flex; align-items: center; min-width: 0; padding: clamp(10px, 1.1vw, 20px) clamp(20px, 3.4vw, 60px); }
+.vidy > p > :first-child { background: var(--raw-paper); color: var(--raw-night-900); }
+.vidy > p > :last-child { background: var(--raw-violet-600); color: #fff; font-style: normal; font-size: clamp(16px, 1.7vw, 28px); font-weight: 500; }
+.vidy > .vd-z > * { padding-top: clamp(20px, 2.6vw, 44px); font-size: var(--k-mel) !important; font-weight: 500; }
+.vidy > .vd-z > :first-child { color: #4b4658; }
+.vidy > p:last-child > * { padding-bottom: clamp(28px, 3.4vw, 60px); }
+.vidy b { font-family: var(--font-display); line-height: 1.08; letter-spacing: -.03em; }
+.vidy .r1 b { font-size: clamp(33px, 4.6vw, 84px); line-height: 1; letter-spacing: -.045em; }
+.vidy .r2 b { font-size: clamp(30px, 3.6vw, 64px); letter-spacing: -.04em; }
+.vidy .r3 b { font-weight: 400; font-size: clamp(18px, 1.6vw, 26px); letter-spacing: -.01em; }
+.vidy .r4 u { text-decoration: none; background: var(--raw-violet-600); color: #fff; padding: 18px 26px; font: 600 clamp(16px, 1.2vw, 20px)/1.2 var(--font); letter-spacing: 0; }
+.vidy .r5 b { font-size: clamp(20px, 1.9vw, 30px); letter-spacing: -.02em; }
+
+@media (max-width: 760px) {
+  .ulica { display: block; }
+  .fr { display: block; }
+  .fr + .fr { margin-top: 8px; }
+  .vyv, .fr .vyv { min-height: 60px !important; font-size: 27px !important; }
+  .vyv small { font-size: 14px; max-width: 10em; }
+  .fr > div { padding: 16px 0 36px; }
+  .z-kn { min-height: 46px; padding: 0 18px; font-size: 15px; }
+  .doma > .razdel + .razdel { margin-top: 36px; }
+  .doma svg { padding: 0 8px; }
+  .vidy > p { grid-template-columns: 1fr; }
+  .vidy > .vd-z { grid-template-columns: 1fr 1fr; }
+  .vidy > p > *, .vidy > .vd-z > * { padding: 14px 20px !important; }
+  .vidy > p > :last-child { padding: 7px 20px !important; font-size: 15px; }
+  .vidy > .vd-z > :last-child { padding: 14px 20px !important; }
+  .fayly li { grid-template-columns: 4.6em 1fr; }
+}
+/* планшет: текст, подпись под полем и вторая ссылка не заходят на соседний дом, а полоса цен остаётся на первом экране */
+@media (min-width: 760px) and (max-width: 1100px) { .kg h1 { margin-top: 14px; } .kg .otvet { max-width: 23em; } .kg .kg-p { padding-top: 14px; } .kg .knopki { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 12px; } }
+@media (min-width: 760px) and (max-width: 960px) { .kg .kg-p { max-width: 42vw; } .kg .kg-m { max-width: 17em; } }

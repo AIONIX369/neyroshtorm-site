@@ -1,0 +1,143 @@
+/* Страница /uslugi/ в облике «Квартал». Общие компоненты - site.css, kvartal.css */
+
+/* Первый экран: карта квартала, внизу легенда из четырёх задач */
+.us-kg .kg-p { width: min(100%, 30vw, 440px); }
+.us-kg .kg-p input { border: 2px solid var(--raw-night-900); background: #fff; }
+@media (min-width: 760px) and (max-width: 1100px) { .us-kg .kg-p, .us-kg .kg-m { max-width: 34vw; } }
+@media (min-width: 760px) { .us-kg > canvas { height: calc(100% - 96px); } }          /* город кончается над полосой цен: вывески внизу не режутся */
+.us-leg { grid-template-columns: calc(var(--pole) + (100% - 2 * var(--pole)) / 4) 1fr 1fr calc(var(--pole) + (100% - 2 * var(--pole)) / 4); }
+.us-leg > div { position: relative; align-content: start; transition: background-color .3s; }
+.us-leg > div + div { padding-left: clamp(18px, 1.8vw, 32px); }
+.us-leg dt { color: var(--raw-white); font-weight: 600; font-size: clamp(20px, 1.6vw, 28px); letter-spacing: -.025em; }
+.us-leg dt a { text-decoration: none; }
+.us-leg dt a::after { content: ""; position: absolute; inset: 0; }
+.us-leg .mel { flex-basis: 100%; font: 400 var(--k-mel)/1.4 var(--font); letter-spacing: 0; color: var(--raw-fog); white-space: normal; }
+@media (hover: hover) { .us-leg > div:hover { background: var(--raw-violet-600); } .us-leg > div:hover .mel { color: #fff; } }
+.us-leg > div:focus-within { background: var(--raw-violet-600); }
+
+/* Четыре задачи: тот же квартал вечером */
+.us-ks, .us-ks .ks-e { background: var(--raw-night-950); }
+.us-ks .ks-e p { border-top-color: var(--lin); color: var(--t2); }
+.us-ks .us-z { font-size: clamp(56px, 7.4vw, 140px); line-height: .94; letter-spacing: -.055em; margin-left: -.04em; }
+.us-z small { display: block; margin: .5em 0 0 .06em; font: 600 clamp(22px, 1.9vw, 34px)/1.15 var(--font); letter-spacing: -.025em; color: var(--akc); }
+.us-ks .us-z + p { font-size: var(--k-tx); line-height: 1.48; max-width: 34em; color: var(--t2); }
+.us-ks .tabl { margin-top: 20px; }
+@media (min-width: 881px) { .us-ks .tabl td { padding-top: 12px; padding-bottom: 12px; } }
+.us-ks .tabl td.im { font-size: 1em; }
+.us-ks .tabl .sr { font-size: var(--k-mel); }
+.us-ks p.us-ss { margin-top: 18px; max-width: none; font-size: var(--k-tx); font-weight: 500; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.us-ks p.us-pod { margin-top: 14px; font-size: var(--k-tx); color: var(--t2); }
+
+/* Проверки: четыре дома в ряд. Слово - вывеска, проверка - витрина, «когда рано» - цоколь */
+.us-min { overflow: clip; }
+.set > .us-ulica { display: grid; grid-template-columns: calc(var(--pole) + (100% - 2 * var(--pole)) / 4) 1fr 1fr calc(var(--pole) + (100% - 2 * var(--pole)) / 4); grid-template-rows: auto auto auto auto; margin: clamp(28px, 3vw, 52px) calc(var(--pole) * -1) 0; }
+.us-ulica > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; color: var(--dt); }
+/* стена у частей, а не у всего дома: сверху видна разная высота */
+.us-ulica > li > b, .us-ulica > li > p { background: var(--d); }
+.us-ulica > li > * { padding-left: clamp(18px, 2vw, 36px); padding-right: clamp(18px, 2vw, 36px); }
+.us-ulica > li:first-child > * { padding-left: var(--pole); } .us-ulica > li:last-child > * { padding-right: var(--pole); }
+.us-ulica > li > i { --sh: clamp(26px, 2.5vw, 44px); align-self: end; height: calc(var(--et) * var(--sh) + 14px); padding: 0; background: linear-gradient(var(--d) 0 0) 0 0 / 100% 14px no-repeat, linear-gradient(90deg, var(--d) 45%, transparent 0) 0 0 / var(--sh) 100%, linear-gradient(transparent 56%, var(--d) 0) 0 14px / 100% var(--sh), var(--ok); }
+.us-ulica > li { --et: 2; --d: #D3CEDF; --dt: var(--raw-night-900); --ok: #B9B2CA; --co: #C2BBD1; }
+.us-ulica > li:nth-child(2) { --et: 4; --d: var(--raw-night-800); --dt: var(--raw-white); --ok: #3A3548; --co: var(--raw-night-950); }
+.us-ulica > li:nth-child(3) { --et: 1; --d: var(--raw-violet-600); --dt: #fff; --ok: #8371FF; --co: #472BD3; }
+.us-ulica > li:nth-child(4) { --et: 3; --d: #FBFAFD; --ok: #D3CBE8; --co: #E9E5F2; }
+.us-ulica > li > b { padding-top: 22px; padding-bottom: 14px; font: 600 clamp(28px, 3.5vw, 68px)/1 var(--font-display); letter-spacing: -.05em; }
+.us-ulica > li > p { padding-bottom: 28px; line-height: 1.46; }
+.us-ulica > li > .us-cok { background: var(--co); padding-top: 18px; padding-bottom: 26px; font-size: var(--k-mel); line-height: 1.45; }
+.us-cok b { display: block; margin-bottom: 3px; }
+
+/* Первая проверка на нашем примере: четыре макета, название открыто всегда */
+.set > .ladon { margin-top: 0; }
+.set > .ladon .ln-pole { margin: 0 calc(var(--pole) * -1); }
+.ln-pole { display: grid; grid-template-columns: 5fr 3fr 4fr; grid-template-rows: auto auto; }
+.ln { position: relative; min-height: clamp(180px, 19vw, 360px); min-width: 0; }
+.ladon svg { width: 100%; height: 100%; }
+.ln-im { display: block; aspect-ratio: 478.9 / 73.9; }
+.ln-sayt { background: var(--raw-fog); display: flex; flex-direction: column; padding: clamp(18px, 2.4vw, 42px) 0 0 var(--pole); }
+.ln-tab { display: flex; align-items: center; gap: .7em; align-self: flex-start; width: clamp(170px, 20vw, 330px); padding: clamp(12px, 1.1vw, 18px) clamp(18px, 2vw, 34px) clamp(12px, 1.1vw, 18px) clamp(14px, 1.2vw, 20px); background: var(--raw-violet-600); color: #fff; }
+.ln-tab .z { width: clamp(20px, 1.9vw, 34px); height: clamp(20px, 1.9vw, 34px); flex: none; }
+.ln-tab .ln-im { flex: 1; }
+.ln-ekran { flex: 1; position: relative; min-height: 90px; background: var(--raw-violet-600); overflow: hidden; }
+.ln-ekran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.ln-soc { background: #fff; color: var(--raw-night-900); display: grid; place-content: center; justify-items: center; gap: clamp(14px, 1.5vw, 26px); }
+.ln-ava { width: clamp(84px, 9.6vw, 168px); aspect-ratio: 1; background: var(--raw-violet-600); padding: clamp(21px, 2.4vw, 42px); }
+.ln-soc .ln-im { width: clamp(110px, 12vw, 206px); }
+.ln-karta { grid-row: span 2; overflow: hidden; background: #E9E5F2 linear-gradient(103deg, transparent 0 29%, #CFC9DC 0 33%, transparent 0 71%, #CFC9DC 0 74%, transparent 0); display: flex; flex-direction: column; justify-content: flex-end; }
+.ln-karta::before { content: ""; position: absolute; left: 0; right: 0; top: 34%; height: 18px; background: #CFC9DC; transform: skewY(-9deg); }
+.ln-pin { position: absolute; left: 50%; top: 18%; width: clamp(64px, 7vw, 124px); aspect-ratio: 1; margin-left: calc(clamp(64px, 7vw, 124px) / -2); padding: clamp(14px, 1.6vw, 28px); background: var(--raw-violet-600); }
+.ln-pin::after { content: ""; position: absolute; left: 50%; top: calc(100% - 1px); margin-left: -12px; border: 12px solid transparent; border-top: 16px solid var(--raw-violet-600); border-bottom: 0; }
+.ln-kk { position: relative; background: #fff; color: var(--raw-night-900); margin: 0 var(--pole) 0 clamp(16px, 1.8vw, 32px); padding: clamp(18px, 2vw, 34px) clamp(18px, 2vw, 34px) clamp(24px, 2.6vw, 44px); }
+.ln-kk .ln-im { width: min(100%, 260px); }
+.ln-kk p { color: #3B3647; font-size: var(--k-mel); line-height: 1.4; margin-top: 14px; }
+.ln-vyv { grid-column: 1 / 3; background: var(--raw-night-800); display: grid; place-items: center; }
+.ln-svet { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 32px); width: 74%; padding: clamp(18px, 2.4vw, 42px) clamp(20px, 3vw, 52px); background: var(--raw-violet-600); }
+.ln-svet .z { width: clamp(38px, 4.6vw, 80px); height: clamp(38px, 4.6vw, 80px); flex: none; }
+.ln-svet .ln-im { flex: 1; }
+.ln-niz { margin-top: 22px; max-width: 46em; color: var(--t2); }
+.ln-niz b { color: var(--t); }
+
+.sv td:first-child { width: 33%; }
+
+/* Вывески бизнесов: своя открывается, под ней ответ */
+.set > .us-vyv { margin-top: clamp(28px, 3vw, 48px); }
+.us-vyv > details { --v: var(--raw-night-800); --vt: var(--raw-white); }
+.us-vyv > :nth-child(1) { --v: #A99BFF; --vt: var(--raw-night-900); }
+.us-vyv > :nth-child(2) { --v: #E6E2EE; --vt: var(--raw-night-900); }
+.us-vyv > :nth-child(3) { --v: #5B3DF5; --vt: #fff; }
+.us-vyv > :nth-child(4) { --v: #2A2438; }
+.us-vyv > :nth-child(5) { --v: #F3A6D8; --vt: var(--raw-night-900); }
+.us-vyv > :nth-child(6) { --v: #C9C4D6; --vt: var(--raw-night-900); }
+.us-vyv > :nth-child(7) { --v: #472BD3; --vt: #fff; }
+.us-vyv summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: clamp(62px, 5.4vw, 96px); padding: 10px clamp(18px, 2vw, 32px); background: var(--v); color: var(--vt); font: 600 clamp(22px, 2.7vw, 50px)/1.05 var(--font-display); letter-spacing: -.045em; }
+.us-vyv summary::-webkit-details-marker { display: none; }
+.us-vyv summary::after { content: ""; flex: none; width: 26px; height: 26px; background: linear-gradient(currentColor, currentColor) 50% 50% / 26px 3px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 26px no-repeat; transition: background-size .3s var(--ease); }
+.us-vyv details[open] summary::after { background-size: 26px 3px, 3px 0; }
+.us-vyv summary:focus-visible { outline: 3px solid var(--raw-white); outline-offset: -6px; }
+.us-vyv details > div { display: grid; grid-template-columns: 7fr 5fr; gap: 18px var(--prom); padding: 24px clamp(18px, 2vw, 32px) 36px; background: var(--raw-night-800); }
+.us-vyv p { max-width: 34em; color: var(--t2); }
+.us-vyv p b { display: block; color: var(--t); margin-bottom: 4px; }
+
+@media (max-width: 1100px) and (min-width: 760px) {
+  .us-leg { grid-template-columns: 1fr 1fr; }
+  .us-leg > div:nth-child(3) { border-left: 0; padding-left: var(--pole); }
+  .us-leg > div:nth-child(even) { padding-right: var(--pole); }
+  .us-leg > div:nth-child(n + 3) { border-top: 1px solid #2E293C; }
+  .us-kg .kg-p { width: min(100%, 440px); }
+  .set > .us-ulica { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .us-ulica > li:nth-child(odd) > * { padding-left: var(--pole); } .us-ulica > li:nth-child(even) > * { padding-right: var(--pole); }
+  .us-ks .us-z { font-size: 8.4vw; }
+  .us-ks .tabl td.sr { margin-top: 2px; }
+}
+@media (max-width: 759px) {
+  .us-kg .kg-p { width: auto; }
+  .us-leg { grid-template-columns: 1fr 1fr; }
+  .us-leg > div, .us-leg > div + div { display: block; padding: 14px 10px 16px var(--pole); border: 0; }
+  .us-leg > div:nth-child(even) { padding-left: 16px; border-left: 1px solid #2E293C; }
+  .us-leg > div:nth-child(n + 3) { border-top: 1px solid #2E293C; }
+  .us-leg dd:not(.mel) { margin: 2px 0 6px; }
+  .us-ks .ks-k { background: var(--raw-night-950); border-bottom-color: var(--raw-violet-600); }
+  .us-ks .ks-s > [id] { scroll-margin-top: calc(46svh - 24px); }
+  .us-ks .us-z { font-size: 17vw; }
+  .set > .us-ulica { display: block; }
+  .us-ulica > li { display: block; }
+  .us-ulica > li > *, .us-ulica > li:first-child > *, .us-ulica > li:last-child > * { padding-left: var(--pole); padding-right: var(--pole); }
+  .us-ulica > li > i { display: block; --sh: 30px; height: calc(var(--sh) + 14px); }
+  .us-ulica > li > b { display: block; font-size: 40px; padding-top: 14px; }
+  .us-ulica > li > .us-cok { font-size: 17px; }
+  .ln-pole { grid-template-columns: 1fr 1fr; }
+  .ln-sayt { grid-column: 1 / -1; min-height: 210px; }
+  .ln-karta { grid-row: auto; min-height: 292px; }
+  .ln-pin { top: 14%; }
+  .ln-kk { margin: 0 10px; padding: 14px 14px 16px; }
+  .ln-vyv { grid-column: 1 / -1; min-height: 170px; }
+  .ln-svet { width: 82%; }
+  .us-vyv { margin-left: calc(var(--pole) * -1); margin-right: calc(var(--pole) * -1); }
+  .us-vyv summary { padding-left: var(--pole); padding-right: var(--pole); }
+  .us-vyv details > div { grid-template-columns: 1fr; padding-left: var(--pole); padding-right: var(--pole); }
+  /* в первой строке услуга и цена, ниже ситуация и срок */
+  .sv td:nth-child(2) { order: -2; margin-top: 0; grid-column: 1 !important; line-height: 1.4; }
+  .sv td:nth-child(2) a { font-weight: 600; color: var(--t); }
+  .sv td.pr { grid-column: 2 !important; order: -1; margin-top: 0; text-align: right; max-width: 40vw; }
+  .sv td:first-child { font-size: inherit; font-weight: 400; letter-spacing: 0; line-height: 1.45; margin-top: 6px; color: var(--t2); width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .us-leg > div, .us-vyv summary::after { transition: none; } }

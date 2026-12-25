@@ -1,0 +1,52 @@
+/* /stati/: киоск на первом экране рисует stati.js. Замер показан домами: сколько вопросов, ответов и источников, столько окон. Список - газетная полоса */
+@media (min-width: 760px) { .kg .otvet { margin-top: auto; max-width: 26em; } .kg-t { padding-bottom: clamp(32px, 6vh, 64px); } }
+@media (min-width: 760px) and (max-width: 1100px) { .kg .otvet { max-width: 16em; } }   /* планшет: текст не заходит на вывески */
+.ekr#zamer { padding-bottom: 0; }
+.chisla { display: flex; align-items: flex-end; column-gap: clamp(14px, 1.9vw, 36px); margin: clamp(32px, 4vw, 70px) calc(var(--pole) * -1) 0; padding: 0 var(--pole); }
+.chisla li { flex: var(--w) 1 0; min-width: 0; }
+.chisla b { display: block; font: var(--ves) clamp(40px, 5vw, 92px)/.9 var(--font-display); letter-spacing: -.055em; white-space: nowrap; }
+.chisla li:first-child b { font-size: clamp(34px, 3.6vw, 66px); }
+.chisla li:last-child b { font-size: clamp(96px, 15vw, 290px); margin-left: -.03em; }
+.chisla span { display: block; margin: 10px 0 14px; color: var(--t2); font-size: var(--k-tx); white-space: nowrap; }
+.chisla li:last-child span { font-size: var(--k-lid); }
+.chisla svg { width: 100%; height: auto; }
+.gor { fill: none; transition: opacity 1.4s var(--ease); }
+.kv-js .chisla:not(.ot) .gor { opacity: .14; }
+.chisla li:nth-child(2) .gor { transition-delay: .25s; } .chisla li:nth-child(3) .gor { transition-delay: .5s; }
+
+/* Полоса: сверху маркиза киоска, первая статья во всю ширину, остальные в три колонки с линейками */
+.ekr.noch + .ekr.gaz { padding-top: 0; }
+.gaz::before { content: ""; display: block; height: clamp(40px, 4.4vw, 76px); margin-bottom: clamp(36px, 4.4vw, 80px); background: repeating-linear-gradient(90deg, #F3A6D8 0 calc(100vw / 24), #F4F2FA 0 calc(100vw / 12)); }
+.set.glav > .vse-st { margin-top: 0; }
+.vse-st .stati { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 6px solid var(--t); border-bottom: 0; }
+.vse-st .stati li { border-top: 0; border-bottom: 1px solid var(--lin); padding-left: clamp(16px, 1.7vw, 30px); border-left: 1px solid var(--lin); }
+.vse-st .stati li:first-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-bottom-color: var(--t); }
+.vse-st .stati li:nth-child(3n + 2) { padding-left: 0; border-left: 0; }
+.vse-st .stati a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 20px clamp(14px, 1.6vw, 30px) 28px 0; }
+.vse-st .stati b { font-size: clamp(23px, 1.95vw, 36px); line-height: 1.1; letter-spacing: -.03em; }
+.vse-st .stati span { max-width: 32em; }
+.vse-st .stati li:first-child a { display: grid; grid-template-columns: 8fr 4fr; gap: 14px var(--prom); align-items: end; padding: 22px 0 36px; }
+.vse-st .stati li:first-child time { grid-column: 1 / -1; }
+.vse-st .stati li:first-child b { font-size: clamp(38px, 5vw, 96px); line-height: .98; letter-spacing: -.045em; }
+.vse-st .stati li:first-child span { grid-column: 2; font-size: var(--k-lid); line-height: 1.42; }
+.vse-st .stati a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+
+@media (max-width: 1000px) {
+  .vse-st .stati { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vse-st .stati li:nth-child(n) { padding-left: 18px; border-left: 1px solid var(--lin); }
+  .vse-st .stati li:first-child, .vse-st .stati li:nth-child(2n) { padding-left: 0; border-left: 0; }
+  .vse-st .stati li:first-child a { grid-template-columns: 1fr; } .vse-st .stati li:first-child span { grid-column: 1; }
+}
+@media (max-width: 1199px) {   /* подписи шире домов: 18 и 54 встают в одну строку, 301 под ними, окна у всех одного размера */
+  .chisla { display: grid; grid-template-columns: minmax(130px, 24%) 1fr; row-gap: 30px; }
+  .chisla li:last-child { grid-column: 1 / -1; }
+  .chisla li:first-child svg { width: calc((100vw - 2 * var(--pole)) * .0795); } .chisla li:nth-child(2) svg { width: calc((100vw - 2 * var(--pole)) * .2176); }
+  .chisla b, .chisla li:first-child b { font-size: 52px; }
+}
+@media (max-width: 759px) {
+  .gaz::before { background: repeating-linear-gradient(90deg, #F3A6D8 0 calc(100vw / 12), #F4F2FA 0 calc(100vw / 6)); }
+  .vse-st .stati { grid-template-columns: 1fr; border-top-width: 4px; }
+  .vse-st .stati li:nth-child(n) { padding-left: 0; border-left: 0; }
+  .vse-st .stati a, .vse-st .stati li:first-child a { gap: 7px; padding: 17px 0 21px; }
+  .vse-st .stati b { font-size: 23px; } .vse-st .stati li:first-child b { font-size: min(10vw, 44px); }
+}

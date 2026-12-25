@@ -1,0 +1,13 @@
+/* Учебный пример «Коренной»: /uslugi/aydentika/ и /keysy/ */
+.korennoy img { height: auto; }
+.kor-ryad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--prom); margin-top: clamp(24px, 2.5vw, 40px) !important; }
+.kor-ryad img { display: block; width: 100%; height: auto; }
+.kor-ryad li:first-child img { border-radius: var(--ug-m) 0 0 0; }
+.kor-ryad li:last-child img { border-radius: 0 0 var(--ug-m) 0; }
+.kor-ryad span { display: block; margin-top: 12px; font-size: var(--k-mel); line-height: 1.35; color: var(--t3); }
+@media (max-width: 760px) {
+  /* фасад крупнее: соседние дома уходят за край */
+  .korennoy { overflow: clip; }
+  .korennoy img { width: 178vw; max-width: none; margin-left: -39vw; }
+  .kor-ryad { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+}

@@ -1,0 +1,181 @@
+/* Нейрошторм: облик «Квартал» (концепция выбрана 24.12.2026). Подключается поверх site.css на страницах, переведённых в новый стиль.
+   Плоско: без скруглений, теней и разрезанных слов. Город рисует kvartal.js. */
+:root { --raw-paper: #E6E2EE; --ug: 0px; --ug-m: 0px; --k-h1: clamp(39px, 4.8vw, 84px); --k-h2: clamp(38px, 5.4vw, 108px); --k-h2m: clamp(30px, 3.3vw, 62px); --la: #D7FF5A; --verh: clamp(52px, 6vw, 108px); }
+h1, h2, .set.glav > h2 { font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.set > h2:not(.glav > h2) { line-height: 1.02; }
+
+/* Шапка сливается с первым экраном */
+.shapka { background: var(--raw-violet-600); color: var(--raw-white); border-bottom: 0; }
+.shapka { --akc: var(--la); } body:has(.kg.den) .shapka { --akc: var(--raw-violet-600); }   /* рамка фокуса видна на цвете шапки */
+.shapka .logo { color: inherit; }
+.sh-tel > span { color: #E4DEFF; }
+.shapka .tel:hover { color: var(--la); }
+.punkty a::after { background: var(--la); }
+.obs { background: var(--raw-night-950); border-radius: 0; }
+.obs:hover { background: var(--la); color: var(--raw-night-950); }
+.burger { background: none; }
+
+/* Кнопки, ссылки и знак «плюс» без прорези */
+.kn, .rz-k > span, .ck, .ck button { border-radius: 0; }
+.kn { font-weight: 600; min-height: 58px; }
+.rz-k > .n, .rz-t > .n { display: none; }
+.rz-k > .v, .rz-t > .v { clip-path: none !important; transform: none !important; animation: none !important; min-height: 58px; }
+.rz-t > .v { min-height: 0; }
+.vopr summary::after, .faq summary::after, .blk details > summary::after, .svern-kn::after { background: linear-gradient(currentColor, currentColor) 50% 50% / 22px 3px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 22px no-repeat; transition: background-size .3s var(--ease); }
+.vopr details[open] summary::after, .faq details[open] summary::after, .blk details[open] > summary::after, .svern-kn[aria-expanded="true"]::after { background-position: 50% 50%, 50% 50%; background-size: 22px 3px, 3px 0; }
+
+/* ---------- Первый экран ---------- */
+.kg { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: max(640px, calc(100svh - var(--shap))); background: var(--raw-violet-600); color: var(--raw-white); --t: #fff; --t3: #E4DEFF; --akc: var(--la); }
+.kg > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+/* Темы первого экрана: без класса лиловый (город noch), .den - бумага (город den), .temno - ночь (город temno). Шапка берёт тот же цвет */
+.kg.den { background: #E0DBEA; color: var(--raw-night-900); --t: var(--raw-night-900); --t3: #4b4658; --akc: var(--raw-violet-600); }
+.kg.den .kn { --kn: var(--raw-violet-600); --kn-t: #fff; --kn-h: var(--raw-night-900); --kn-ht: #fff; }
+.kg.den .kn.vtor { --kn: var(--raw-night-900); --kn-h: var(--raw-violet-600); }
+.kg.den .kg-m { color: #4b4658; }
+.kg.temno { background: var(--raw-night-950); }
+.kg.temno .kg-c { background: var(--raw-violet-600); } .kg.temno .kg-c dt { color: #E4DEFF; } .kg.temno .kg-c > div { border-color: #8371FF; }
+body:has(.kg.den) .shapka { background: #E0DBEA; color: var(--raw-night-900); } body:has(.kg.den) .sh-tel > span { color: #4b4658; } body:has(.kg.den) .shapka .tel:hover { color: var(--raw-violet-600); } body:has(.kg.den) .punkty a::after { background: var(--raw-violet-600); }
+body:has(.kg.temno) .shapka { background: var(--raw-night-950); } body:has(.kg.temno) .obs { background: var(--raw-violet-600); color: #fff; }
+.kg-t { flex: 1; display: flex; flex-direction: column; align-items: flex-start; width: min(51vw, 980px); padding: clamp(12px, 2vh, 24px) 0 clamp(20px, 3.4vh, 40px) var(--pole); }
+.kg h1 { margin-top: clamp(14px, 3.4vh, 40px); max-width: 9.4em; }
+.kg .otvet { margin-top: clamp(14px, 2.2vh, 24px); max-width: 28em; }
+.kg-p { margin-top: auto; padding-top: 22px; display: flex; width: min(100%, 40vw, 600px); }
+.kg-p label { flex: 1; min-width: 0; }
+.kg-p input { width: 100%; height: 60px; padding: 0 18px; border: 0; border-radius: 0; background: var(--raw-white); color: var(--raw-night-900); font: 500 19px var(--font); }
+.kg-p input::placeholder { color: #6b6578; opacity: 1; }
+.kv-cv { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 46px; gap: 6px; padding: 7px 7px 7px 6px; background: var(--raw-white); }
+.kv-cv button { position: relative; border: 0; padding: 0; background: var(--c); cursor: pointer; }
+.kv-cv button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--a); transform-origin: 0 100%; transition: transform .3s var(--ease); }
+.kv-cv button[aria-pressed="true"]::after { transform: scaleY(2.4); }
+.kv-cv button:focus-visible, .kg-p input:focus-visible { outline: 3px solid var(--raw-night-950); outline-offset: 1px; }
+.kg.temno .kv-cv button:focus-visible, .kg.temno .kg-p input:focus-visible { outline-color: var(--la); } .ks.na-lil :focus-visible { outline-color: #fff; }
+.kg-m { margin-top: 10px; font-size: var(--k-mel); color: #E4DEFF; }
+.kg .knopki { margin-top: clamp(14px, 2.4vh, 26px); }
+.kg .kn { --kn: var(--la); --kn-t: var(--raw-night-950); --kn-h: var(--raw-white); --kn-ht: var(--raw-night-950); }
+.kg-c { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--raw-night-950); color: var(--raw-white); }
+.kg-c > div { padding: 18px var(--prom) 20px var(--pole); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 18px; }
+.kg-c > div + div { padding-left: clamp(18px, 2vw, 36px); border-left: 1px solid #2E293C; }
+.kg-c > div:last-child { padding-right: var(--pole); }
+.kg-c dt { color: var(--raw-fog); }
+.kg-c dd { font-weight: 600; font-size: clamp(20px, 1.6vw, 28px); letter-spacing: -.025em; white-space: nowrap; }
+
+/* ---------- Дом собирается по шагам ---------- */
+.ks { position: relative; background: var(--raw-paper); }
+.ks-k { position: sticky; top: var(--shap); height: calc(100svh - var(--shap)); }
+.ks-k > canvas { width: 100%; height: 100%; display: block; }
+.ks-s { position: relative; margin-top: calc(var(--shap) - 100svh); pointer-events: none; }
+.ks-s > * { min-height: 58svh; display: flex; flex-direction: column; justify-content: center; width: min(43vw, 800px); padding: 24px 0 24px var(--pole); }
+.ks-s > :first-child { min-height: calc(100svh - var(--shap)); }
+@media (min-width: 760px) { .ks-s > :last-child { min-height: calc(100svh - var(--shap)); } }   /* последний шаг успевает постоять целиком */
+.ks-s > * > * { pointer-events: auto; }
+.ks h2 { font-size: var(--k-h2); }
+.ks h3 { font-size: clamp(32px, 4vw, 76px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.ks p { margin-top: 18px; max-width: 29em; font-size: var(--k-lid); line-height: 1.42; }
+.ks p + p { margin-top: 12px; }
+@media (min-width: 760px) { .kv-js .ks-s > * > * { transition: opacity .4s; } .kv-js .ks-s > :not(.t) > * { opacity: .22; } }
+.ks-e { position: relative; background: var(--raw-paper); padding: clamp(24px, 3vw, 48px) var(--pole) var(--verh); }
+.ks-e p { max-width: 46em; font-size: var(--k-lid); line-height: 1.42; border-top: 2px solid var(--raw-night-900); padding-top: 20px; }
+
+/* ---------- Вывеска и витрина со ставнями ---------- */
+.vyv { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: clamp(64px, 6.4vw, 112px); padding: 10px clamp(16px, 2vw, 32px); font: 600 clamp(26px, 3vw, 56px)/1 var(--font-display); letter-spacing: -.045em; }
+.vyv small { font: 500 16px/1.2 var(--font); letter-spacing: 0; text-align: right; }
+.okv { position: relative; overflow: hidden; }
+.okv img { width: 100%; height: 100%; object-fit: cover; }
+.zh { display: none; position: absolute; inset: 0; background: repeating-linear-gradient(#2e293c 0 13px, #211d2c 13px 16px); border-bottom: 8px solid #3a3548; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+.kv-js .zh { display: block; }
+.ot .zh { transform: translateY(-101%); }
+.vitr > li { min-width: 0; }
+.vitr > li:nth-child(2) .zh { transition-delay: .12s; } .vitr > li:nth-child(3) .zh { transition-delay: .24s; } .vitr > li:nth-child(4) .zh { transition-delay: .36s; }
+.kor-ryad li img { border-radius: 0 !important; }
+.kor-f .okv { aspect-ratio: 3600 / 1350; }
+.kor-f { margin: clamp(28px, 3vw, 52px) 0 0; }
+
+/* Ряд вывесок: одна со знаком, остальные пишут, что продают */
+.sosedi-v { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.sosedi-v > span { display: grid; place-items: center; min-height: clamp(70px, 7vw, 124px); padding: 6px 10px; text-align: center; background: #D3CEDF; color: #4b4658; font: 600 clamp(14px, 1.3vw, 24px)/1.1 var(--font); }
+.sosedi-v > span:nth-child(2) { background: #C5BFD3; } .sosedi-v > span:nth-child(4) { background: #CBC5D8; text-transform: uppercase; }
+.sosedi-v > .nash { grid-column: 3; background: var(--raw-violet-600); color: #fff; }
+.nash svg { width: clamp(38px, 4.4vw, 76px); height: auto; }
+.nos2 { display: grid; grid-template-columns: 1.1fr auto; gap: 36px clamp(28px, 5vw, 80px); align-items: end; }
+.nos2 figcaption { margin-top: 14px; font-size: var(--k-mel); color: var(--t3); }
+.nos2 .avatar { width: 180px; }
+
+/* Этапы без скруглений */
+.etapy, .etapy > li > div, .etapy > li:first-child > :first-child, .etapy > li:last-child > :last-child { border-radius: 0; }
+/* в узких ячейках подпись стоит над ценой у всех, иначе цены на разной высоте */
+@media (min-width: 760px) and (max-width: 1100px), (max-width: 340px) { .kg-c > div { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; } .kg-c .mel { text-align: left; } }
+@media (min-width: 961px) { .etapy > li:first-child > div { padding-left: clamp(18px, 2vw, 32px); } }
+.etapy { row-gap: 0; }
+.razdely > .razdel { border-top-width: 3px; }
+
+/* Лист знака: размеры и вкладка рядом, вывески под ними */
+.list2 { display: grid; grid-template-columns: 1.15fr 1fr; }
+.list2 > * { padding: clamp(24px, 3vw, 48px); min-width: 0; display: grid; align-content: end; }
+.list2 > .sosedi-v { grid-column: 1 / -1; padding: 0; gap: 0; }
+.list2 .razmery { padding-left: 0; }
+
+/* Знак в движении: живой знак рядом с текстом, шесть кадров одной строкой */
+.dvizh > figcaption { grid-column: 5 / -1; }
+.polov { gap: 0; }
+
+/* Призыв: без щелей между цветами, справа квартал */
+.p-nizh, .ekr.noch + .prizyv, .ekr.lil + .prizyv { margin-top: 0; }
+.podval { margin-bottom: 0; }
+.p-verh { position: relative; isolation: isolate; overflow: clip; }
+.p-verh > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+@media (min-width: 760px) {
+  .p-verh { padding: clamp(72px, 9vw, 160px) 0; min-height: clamp(400px, 37vw, 660px); display: grid; align-content: center; }
+  .p-verh .set > h2 { grid-column: 1 / 8; font-size: var(--k-h2); line-height: 1; max-width: 47.6vw; }   /* правее начинается улица */
+  .p-verh .p-tx { grid-column: 1 / 7; }
+}
+
+@media (max-width: 1100px) and (min-width: 760px) { .kg-p { width: min(100%, 440px); flex-wrap: wrap; } .kg-p label { flex: 1 0 100%; } .kv-cv { height: 44px; width: 100%; grid-auto-columns: 1fr; } .kg .otvet { font-size: 18px; } }
+@media (max-width: 759px) {
+  .kg { min-height: 0; }
+  .kg-t { display: contents; }
+  .kg-t > *, .kg .crumbs { margin-left: var(--pole); margin-right: var(--pole); width: auto; }
+  .kg .crumbs { padding-top: 14px; }
+  .kg h1 { font-size: min(11vw, 52px); margin-top: 10px; }
+  .kg .knopki { order: 1; margin-top: 20px; }
+  .kg > canvas { order: 2; position: relative; inset: auto; height: 104vw; z-index: 0; margin-top: 8px; }
+  .kg-p { order: 3; padding-top: 0; margin-top: 0; flex-wrap: wrap; }
+  .kg-p label { flex: 1 0 100%; }
+  .kv-cv { width: 100%; height: 48px; grid-auto-columns: 1fr; }
+  .kg-m { order: 4; margin-bottom: 26px; }
+  .kg-c { order: 5; grid-template-columns: 1fr; }
+  .kg-c > div, .kg-c > div + div { padding: 14px var(--pole); border-left: 0; }
+  .kg-c > div + div { border-top: 1px solid #2E293C; }
+  .ks-k { height: 46svh; z-index: 2; border-bottom: 3px solid var(--raw-night-900); background: var(--raw-paper); }
+  .ks-s { margin-top: 0; }
+  .ks-s > *, .ks-s > :first-child { width: auto; min-height: 43svh; justify-content: flex-start; padding: 30px var(--pole) 34px; }
+  .ks h3 { font-size: 34px; }
+  .kor-f .okv { aspect-ratio: 4 / 3; }
+  .sosedi-v { grid-template-columns: 1fr 1fr; }
+  .sosedi-v > .nash { grid-column: 1 / -1; grid-row: 2; }
+  .list2 { grid-template-columns: 1fr; }
+  .p-verh .set > h2 { font-size: min(11vw, 52px); }
+  .p-verh { padding-bottom: 0; }
+  .p-verh > canvas { position: relative; inset: auto; height: 92vw; z-index: 0; display: block; }
+  .p-verh { display: flex; flex-direction: column-reverse; }
+  .nos2 { grid-template-columns: minmax(0, 1fr) 104px; gap: 28px 20px; }
+  .nos2 .avatar { width: 104px; }
+  .etapy { padding: 24px var(--pole) 32px; }
+}
+
+/* Сцена знака: квартал поднимается и становится логотипом (znak-kvartal.js) */
+.kz-e16 { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - var(--shap) - 40px); background: var(--raw-violet-600) url(/assets/znak-nazvanie-bel.svg) center / 58% no-repeat; cursor: pointer; }
+.set > .kz-e16, .kz-sc { margin-top: clamp(32px, 3.4vw, 56px); }
+.kz-sc > figcaption { margin-top: 14px; color: var(--raw-fog); }
+@media (max-width: 759px) { .kz-e16 { aspect-ratio: 1; } }
+
+/* Навели на логотип - знак проворачивается на пол-оборота и совпадает сам с собой */
+.logo .lz { transform-origin: 60px 60px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .logo:hover .lz { transform: rotate(180deg); transition: transform .7s cubic-bezier(.4, 0, .1, 1); } }
+
+/* Раздел с фоном во всю ширину встаёт под шапку без полоски соседнего */
+.prizyv, .yakor, .ks, .ekr, .g2, .kz { scroll-margin-top: -24px; } .yakor { display: block; height: 0; }
+
+/* Без скриптов нерабочие кнопки и поля не показываем */
+html:not(.js) :is(.burger, .g-fo, .g-mel, .g5, .kg-p, .kg-m, .zanovo) { display: none; }
+
+@media (max-width: 340px) { .ck button { font-size: 14px; letter-spacing: -.03em; } .logo svg { height: 21px; } .obs { padding: 0 11px; } .burger { padding-left: 11px; } }
