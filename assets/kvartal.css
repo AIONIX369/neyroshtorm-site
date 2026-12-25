@@ -169,6 +169,7 @@ body:has(.kg.temno) .shapka { background: var(--raw-night-950); } body:has(.kg.t
 @media (max-width: 759px) { .kz-e16 { aspect-ratio: 1; } }
 
 /* Навели на логотип - знак проворачивается на пол-оборота и совпадает сам с собой */
+.logo svg { overflow: visible; }   /* при повороте острые углы знака выходят за рамку svg на 6 px */
 .logo .lz { transform-origin: 60px 60px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .logo:hover .lz { transform: rotate(180deg); transition: transform .7s cubic-bezier(.4, 0, .1, 1); } }
 
