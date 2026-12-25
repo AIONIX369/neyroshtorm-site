@@ -37,7 +37,7 @@
         /* сумка */ c.fillStyle = '#FF8A98'; c.fillRect(94, 88, 28, 20); c.lineWidth = 2.4; c.strokeStyle = '#FF8A98'; c.beginPath(); c.arc(108, 88, 9, Math.PI, 0); c.stroke();
         /* ботинок */ c.fillStyle = '#F6E9DD'; c.beginPath(); c.moveTo(134, 90); c.lineTo(142, 90); c.lineTo(144, 99); c.lineTo(156, 103); c.lineTo(156, 109); c.lineTo(134, 109); c.closePath(); c.fill();
         /* рамка поиска */ c.strokeStyle = '#FF5A70'; c.beginPath(); [[20, 62, 1, 1], [72, 62, -1, 1], [20, 117, 1, -1], [72, 117, -1, -1]].forEach(function (q) { c.moveTo(q[0] + 9 * q[2], q[1]); c.lineTo(q[0], q[1]); c.lineTo(q[0], q[1] + 9 * q[3]); }); c.stroke(); zh(c, 10, 56, 156, h - 60, o); } },
-      { id: 'korennoy', i: 1, j: 0, h: 122, cv: ['#1C6B53', '#0E4636', '#0A3227', '#155743'], p: 'учебный пример', fas: function (c, st, h, o) {
+      { id: 'korennoy', i: 1, j: 0, h: 122, cv: ['#1C6B53', '#0E4636', '#0A3227', '#155743'], p: 'пример', fas: function (c, st, h, o) {
         tx(c, 'Коренной', 13, 32, 31, '#fff');
         c.save(); c.translate(56, h - 70); c.scale(.64, .7); c.fillStyle = '#fff'; c.fill(ZUB); c.restore(); c.fillStyle = '#FF8FA0'; [12, 34, 126, 148].forEach(function (x) { arka(c, x, h - 60, 17, 48); }); c.fillStyle = '#0A3227'; arka(c, 77, h - 32, 22, 32); zh(c, 10, h - 72, 156, 72, o); } }];
     var DM = [];

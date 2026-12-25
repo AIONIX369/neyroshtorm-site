@@ -1,4 +1,4 @@
-/* Учебный пример «Коренной»: /uslugi/aydentika/ и /keysy/ */
+/* Пример «Коренной»: /uslugi/aydentika/ и /keysy/ */
 .korennoy img { height: auto; }
 .kor-ryad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--prom); margin-top: clamp(24px, 2.5vw, 40px) !important; }
 .kor-ryad img { display: block; width: 100%; height: auto; }
